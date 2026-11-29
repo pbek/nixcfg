@@ -3,7 +3,7 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.11";
     # Temporary EOL kernel pin for non-server ZFS hosts until ZFS supports Linux 7.3.
     # Published nixos-unstable snapshot with cached Linux 7.2.15 and ZFS modules.
     nixpkgs-linux-7-2 = {
