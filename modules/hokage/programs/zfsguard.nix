@@ -20,7 +20,10 @@ in
 {
   options.hokage.programs.zfsguard = {
     enable = mkEnableOption "ZFSGuard health monitoring service" // {
-      default = hokage.role == "desktop" || hokage.role == "ally";
+      default = config.boot.zfs.enabled && (hokage.role == "desktop" || hokage.role == "ally");
+      defaultText = lib.literalExpression ''
+        config.boot.zfs.enabled && (config.hokage.role == "desktop" || config.hokage.role == "ally")
+      '';
     };
 
     intervalMinutes = mkOption {

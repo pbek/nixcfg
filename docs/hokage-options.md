@@ -2345,7 +2345,7 @@ boolean
 _Default:_
 
 ```nix
-true
+config.boot.zfs.enabled && (config.hokage.role == "desktop" || config.hokage.role == "ally")
 ```
 
 _Example:_
