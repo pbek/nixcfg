@@ -5,9 +5,7 @@
 }:
 
 let
-  unstablePkgs = nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.extend (
-    import ./overlays/nix-output-monitor.nix
-  );
+  unstablePkgs = nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
 in
 {
   # https://devenv.sh/reference/options/#cachixpull
