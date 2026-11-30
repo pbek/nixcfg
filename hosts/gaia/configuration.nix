@@ -39,8 +39,7 @@ in
   services.printing.drivers = [ pkgs.splix ];
 
   environment.systemPackages = with pkgs; [
-    # Use stable until unstable's pyopenjtalk-plus dependency passes its tests.
-    stable.calibre
+    calibre
     arduino-ide
     g810-led # Logitech G213 keyboard
     kdePackages.kdialog
