@@ -11,7 +11,6 @@ on:
       - "pkgs/openchamber/**"
       - "pkgs/kwi/**"
       - "pkgs/libquotient-rust-crypto/**"
-      - "overlays/opencode.nix"
       - "overlays/openchamber.nix"
       - "modules/hokage/programs/zerobyte.nix"
       - "modules/hokage/desktop.nix"
