@@ -36,18 +36,7 @@ in
     broadcomSta
   ];
 
-  boot.kernelPackages = (kernelPkgs.linuxPackagesFor config.hokage.kernel.selectedKernel).extend (
-    _final: prev: {
-      broadcom_sta = prev.broadcom_sta.overrideAttrs (old: {
-        # The module aggregator requires certificates for external modules.
-        # Sign after fixup so stripping cannot invalidate the signature.
-        postFixup = (old.postFixup or "") + ''
-          ${pkgs.buildPackages.kmodigest}/bin/kmodigest \
-            "$out/lib/modules/${config.boot.kernelPackages.kernel.modDirVersion}/kernel/net/wireless/wl.ko"
-        '';
-      });
-    }
-  );
+  boot.kernelPackages = kernelPkgs.linuxPackagesFor config.hokage.kernel.selectedKernel;
 
   environment.systemPackages = with pkgs; [
     powertop
