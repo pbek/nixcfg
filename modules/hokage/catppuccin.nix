@@ -27,7 +27,13 @@ in
 
   config = lib.mkIf cfg.enable {
     home-manager.users = lib.genAttrs hokage.usersWithRoot (
-      _userName: { config, ... }: {
+      _userName:
+      { config, ... }:
+      let
+        aercTheme = "catppuccin-${config.catppuccin.aerc.flavor}";
+        themeAerc = config.catppuccin.enable && config.catppuccin.autoEnable && config.programs.aerc.enable;
+      in
+      {
         imports = [
           inputs.catppuccin.homeModules.catppuccin
         ];
@@ -37,8 +43,22 @@ in
           enable = true;
           autoEnable = true;
           inherit (cfg) flavor;
+          # The upstream aerc module reads a built theme during evaluation.
+          aerc.enable = false;
           # The pinned integration still writes tui.json, which OpenCode 2 ignores.
           opencode.enable = false;
+        };
+
+        home.file."${config.xdg.configHome}/aerc/stylesets/${aercTheme}" = lib.mkIf themeAerc {
+          source = "${config.catppuccin.sources.aerc}/${aercTheme}";
+        };
+
+        programs.aerc.extraConfig = lib.mkIf themeAerc {
+          ui = {
+            styleset-name = aercTheme;
+            border-char-vertical = "│";
+            border-char-horizontal = "─";
+          };
         };
 
         programs.opencode.cli = lib.mkIf config.programs.opencode.enable {
