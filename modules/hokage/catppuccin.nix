@@ -32,6 +32,11 @@ in
       let
         aercTheme = "catppuccin-${config.catppuccin.aerc.flavor}";
         themeAerc = config.catppuccin.enable && config.catppuccin.autoEnable && config.programs.aerc.enable;
+        starshipFlavor = config.catppuccin.starship.flavor;
+        starshipPalette = "catppuccin_${starshipFlavor}";
+        themeStarship =
+          config.catppuccin.enable && config.catppuccin.autoEnable && config.programs.starship.enable;
+        palette = lib.importJSON "${config.catppuccin.sources.palette}/palette.json";
       in
       {
         imports = [
@@ -43,8 +48,10 @@ in
           enable = true;
           autoEnable = true;
           inherit (cfg) flavor;
-          # The upstream aerc module reads a built theme during evaluation.
+          sources.palette = inputs.catppuccin-palette.outPath;
+          # The upstream aerc and Starship modules read built themes during evaluation.
           aerc.enable = false;
+          starship.enable = false;
           # The pinned integration still writes tui.json, which OpenCode 2 ignores.
           opencode.enable = false;
         };
@@ -59,6 +66,12 @@ in
             border-char-vertical = "│";
             border-char-horizontal = "─";
           };
+        };
+
+        programs.starship.settings = lib.mkIf themeStarship {
+          format = lib.mkDefault "$all";
+          palette = starshipPalette;
+          palettes.${starshipPalette} = lib.mapAttrs (_: color: color.hex) palette.${starshipFlavor}.colors;
         };
 
         programs.opencode.cli = lib.mkIf config.programs.opencode.enable {
