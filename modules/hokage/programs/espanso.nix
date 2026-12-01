@@ -434,6 +434,14 @@ in
           emotes = {
             matches = [
               {
+                trigger = ":nod";
+                replace = "🙂‍↕️";
+              }
+              {
+                trigger = ":shake";
+                replace = "🙂‍↔️";
+              }
+              {
                 triggers = [
                   ":+1"
                   ":ok"
