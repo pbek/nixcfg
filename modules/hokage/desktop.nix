@@ -78,7 +78,7 @@ in
 
           #    pinentry-curses
           pinentry-qt # For some reason this wasn't installed by the gpg settings
-          onlyoffice-desktopeditors
+          euro-office-desktopeditors
           github-copilot-cli
           smartmontools
           lazydocker
