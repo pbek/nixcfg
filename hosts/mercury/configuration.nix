@@ -19,6 +19,13 @@
 
   services.kmscon.enable = false;
 
+  # Keep the SSH identities until the shared agenix secrets have migrated.
+  age.identityPaths = [
+    "/etc/agenix/host-pq.agekey"
+    "/etc/ssh/ssh_host_rsa_key"
+    "/etc/ssh/ssh_host_ed25519_key"
+  ];
+
   hokage = {
     hostName = "mercury";
     termFontSize = 16.0;

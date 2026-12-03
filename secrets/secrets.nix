@@ -1,6 +1,8 @@
 # https://github.com/ryantm/agenix#tutorial
 
 let
+  pqRecipient = file: builtins.replaceStrings [ "\n" ] [ "" ] (builtins.readFile file);
+
   # yubikey = "sk-ecdsa-sha2-nistp256@openssh.com AAAAInNrLWVjZHNhLXNoYTItbmlzdHAyNTZAb3BlbnNzaC5jb20AAAAIbmlzdHAyNTYAAABBBFDWxqigrXdCx7mX/yvBpHJf2JIab9HIrjof+sCbn0cOr/NySAirjE7tWxkZJPBrUs/8wSgn/rFO742O+NkOXTYAAAAEc3NoOg== omega@i7work";
 
   # ssh-keygen -t ed25519 -C "age@system" -f ~/.ssh/agenix
@@ -100,5 +102,8 @@ in
   "zerobyte-secret.age".publicKeys = systems;
 
   # agenix -e openchamber-ui-password.age
-  "openchamber-ui-password.age".publicKeys = agenix ++ mercury;
+  "openchamber-ui-password.age".publicKeys = [
+    (pqRecipient ./recipients/admin.pub)
+    (pqRecipient ./recipients/mercury.pub)
+  ];
 }
