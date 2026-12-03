@@ -203,7 +203,6 @@
         # TUG VM
         astra = mkDesktopHost "astra" [ disko.nixosModules.disko ];
         mercury = mkDesktopHost "mercury" [ disko.nixosModules.disko ];
-        astra-beta = mkDesktopHost "astra-beta" [ disko.nixosModules.disko ];
         # TU Work PC
         caliban = mkDesktopHost "caliban" [
           disko.nixosModules.disko
@@ -226,8 +225,6 @@
         pluto = mkDesktopHost "pluto" [ ];
         # macBook
         neptun = mkDesktopHost "neptun" [ disko.nixosModules.disko ];
-        # TU HP EliteBook Laptop 820 G4
-        eris = mkDesktopHost "eris" [ ];
         # TU "Guest" HP EliteBook Laptop 840 G5
         dp01 = mkDesktopHost "dp01" [ ];
         # TU ThinkBook Manuel

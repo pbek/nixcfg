@@ -38,7 +38,6 @@ jobs:
           - jupiter
           - ally
           - pluto
-          - eris
           - dp01
           - dp02
           - dp03

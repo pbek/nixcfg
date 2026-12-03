@@ -10,7 +10,6 @@ CLIPBOARD_SSH="$SCRIPT_DIR/clipboard-ssh.sh"
 
 # Configuration - edit these for your common hosts
 declare -A HOSTS=(
-  ["astra-beta"]="192.168.1.6"
   ["server"]="myserver.com"
   ["work"]="work-machine.local"
 )
