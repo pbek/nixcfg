@@ -12,13 +12,6 @@ let
 
   # Workflow: https://github.com/ryantm/agenix/issues/17#issuecomment-797174338
   # ssh-key-scan localhost
-  eris = [
-    "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQCrtITL0ILvGjnMPWjCt9Dh89ptJH/HPn/lZz8n87Iuw8PGgXuhkxMoONcRC+NsuF+KJokIxEMTkEd1duIG73O7ZqfV6EdIfnEKXOtH8cj6e3liw0NnD1WQ3Yk7B2uJCzZ/xw4I9ZrcgwlvP/PTF8Fqksxl1uBITCeBriEHg8ykHR0BiTiN4NtAgvnZPXyjFs4N3MKLnGKM20LnF2/3bA7RiCoRmSvEMSxS7AH/4y4FIO0YT/UhLlvz9y5ybdAHdFDsx0gKqgmlMac0gX1or7H5GrvXoan+mVWtHiUxIlzHA7eEb/YML7mLxTKyg/zMkUN17IWHomy/J13YTOG/6NmXBRQu9dxcKeCYM5HQzbT/fbFVh9P7LcPLB1YF2Co/REP6tVfpfUUJkfltnPY3inKxL4Z4kY3ApD/zU7eChO1U5hOFds6QAWTc5Wqcu4MX64BDjgJ/kdFHfDdLkfhqXey2h6zi5m6XRn9SqOfgB/4J9/2E+ciQwo+IkzH0jEG/BI06FrImPzxmSCv9WL92ZcahGjv2M0bfwuxrABfCTIMbiBKWIXkI3gK5vueScLgkmJwB+hlrz50ihy7Y6GJG0LUWKUbcxbaOcrqbktZPAqtfCaWlZAVZ3KZ+hZ2X2W3ER8ZwUzxyxf2TV0ClklJE88sADggIkoNc4lJzHaGwQl64sw=="
-    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAbPF7yvUf3zMuMOQ72YLRs95nepjB+y8PHa1T0KNhn/"
-  ];
-  neptun = [
-    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDl1LnORomw2t9J233BZB1TcNNtHrwG25rP+FPARt0dJ root@neptun"
-  ];
   pluto = [
     "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQC9FJtqLS4z9OjT+q50bX32M6T4R0NEJvhlVQVinQPOocUTHep6oJ0gyiFh0BIw4P9zjLZNtknpC93846NwlQ4y2/jZ6FbccwQ5jsujeuGLLkDohO2tx08FLEsUimuVqoJ7eGeGFuWV4OxsbyT6C4ONbquv89ns+Kep7c8qzkGBZNF+8ZSwfzo8Ai7TMirpoFMghucpplvdfRHzquKocXuFtiT0L+Hwf6nSWxuMYeEu03DwBO62ad6C13IDrnz0+GIgXAqXnrO8quxmAee8yel2geJxiUJenEVljtcEX4qPJJATwA4tcsP8sNZnbl/MvyOFC5WaMY24i8nGifwY5nCXesw/8ZGBEILmMYXG+M5KRVycAoZC2fjZevZpdZFHcH/ZDWzT0RqHOHmAoP8+yzhGaKH2zskzOSHPqbOHtNrWu6rEwYUdzs8ZJ69ltlVhYUMXwq5QwLfMe+u64tMMh7A4PS2qQhOrfqjOgF6yUhNAe2q11obqe1xRWIT5gcQ9jVNyn1grh/vmqtZ+7SyjkLjcgmHaTtzRfO6SMHWaMPgJNSnAdQnYClmx6o/pJVSsvvxIjFvumAWYtryuX8r4ub9fo37DcTYC88ZEDaSFvyBdg4iXICthWxC8Je8lLRkopGa5sc8j5qateNiBuix9n72Fl5IgJjAnHIKvgQ+cUdUrpw=="
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKIIw3VsyVzxEmjj5PMQrgZkWazaykAZF/KA6RlcUCDE"
@@ -59,8 +52,6 @@ let
 
   systems =
     agenix
-    ++ eris
-    ++ neptun
     ++ pluto
     ++ jupiter
     ++ general
