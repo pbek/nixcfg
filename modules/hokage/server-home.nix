@@ -19,6 +19,9 @@ in
     services.fail2ban.ignoreIP = [ "192.168.1.0/16" ];
 
     users.users = lib.genAttrs hokage.users (_userName: {
+      openssh.authorizedKeys.keyFiles = lib.optional (
+        !lib.hasPrefix "dp" config.networking.hostName
+      ) ./ssh-admin-pq.pub;
       openssh.authorizedKeys.keys = [
         # Yubikey public key
         "sk-ecdsa-sha2-nistp256@openssh.com AAAAInNrLWVjZHNhLXNoYTItbmlzdHAyNTZAb3BlbnNzaC5jb20AAAAIbmlzdHAyNTYAAABBBFDWxqigrXdCx7mX/yvBpHJf2JIab9HIrjof+sCbn0cOr/NySAirjE7tWxkZJPBrUs/8wSgn/rFO742O+NkOXTYAAAAEc3NoOg== omega@yubikey"
