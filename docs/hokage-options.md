@@ -2150,15 +2150,15 @@ _Declared by:_
 
 ## hokage\.programs\.zerobyte\.environmentFile
 
-Environment file containing APP_SECRET and other sensitive settings\.
+Runtime environment file containing APP_SECRET and other sensitive settings\.
 
 _Type:_
-absolute path
+null or absolute path
 
 _Default:_
 
 ```nix
-"config.age.secrets.zerobyte-secret.path"
+null
 ```
 
 _Declared by:_

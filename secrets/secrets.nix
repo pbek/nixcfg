@@ -89,9 +89,6 @@ in
   # agenix -e qc-config.age
   "qc-config.age".publicKeys = systems;
 
-  # agenix -e zerobyte-secret.age
-  "zerobyte-secret.age".publicKeys = systems;
-
   # agenix -e openchamber-ui-password.age
   "openchamber-ui-password.age".publicKeys = [
     (pqRecipient ./recipients/admin.pub)

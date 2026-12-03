@@ -34,10 +34,9 @@ in
     };
 
     environmentFile = lib.mkOption {
-      type = lib.types.path;
-      default = config.age.secrets.zerobyte-secret.path;
-      defaultText = "config.age.secrets.zerobyte-secret.path";
-      description = "Environment file containing APP_SECRET and other sensitive settings.";
+      type = lib.types.nullOr lib.types.path;
+      default = null;
+      description = "Runtime environment file containing APP_SECRET and other sensitive settings.";
     };
 
     dataDir = lib.mkOption {
@@ -119,11 +118,6 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    age.secrets.zerobyte-secret = {
-      file = ../../../secrets/zerobyte-secret.age;
-      mode = "600";
-    };
-
     services.zerobyte = {
       enable = true;
       inherit (cfg)

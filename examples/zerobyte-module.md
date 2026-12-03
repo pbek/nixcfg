@@ -5,8 +5,7 @@ from [NixOS/nixpkgs#557765](https://github.com/NixOS/nixpkgs/pull/557765).
 The merged nixpkgs revision is pinned temporarily until it reaches
 `nixos-unstable`.
 
-The service is enabled by default on desktop hosts using the internal
-infrastructure.
+The service is opt-in.
 
 ## Usage
 
@@ -15,6 +14,7 @@ hokage.programs.zerobyte = {
   enable = true;
   port = 4096;
   host = "127.0.0.1";
+  environmentFile = "/run/secrets/zerobyte.env";
   timezone = "Europe/Vienna";
   resticHostname = "myserver";
   backupPaths = [
@@ -47,12 +47,16 @@ hokage.programs.zerobyte.dataDir = "/var/lib/docker/volumes/zerobyte-data/_data"
 
 ## Secret
 
-The module decrypts `secrets/zerobyte-secret.age` and passes it to systemd as an
-environment file. Its contents must use this format:
+Provision the environment file separately and keep it outside Git and the Nix
+store. Its contents must use this format:
 
 ```text
 APP_SECRET=<32-or-more-character-secret>
 ```
+
+Alternatively, omit `environmentFile` and set `services.zerobyte.appSecretFile`
+to a protected runtime file containing just the app secret. For an existing
+installation, retain the app secret used to encrypt its database.
 
 Inspect the service with `systemctl status zerobyte` and
 `journalctl -u zerobyte`.
