@@ -206,6 +206,8 @@ in
   #    davGroup = "users";
   #  };
 
+  age.identityPaths = [ "/etc/agenix/host-pq.agekey" ];
+
   hokage = {
     hostName = "venus";
     programs.hex.shortcut = "scrolllock";

@@ -23,6 +23,8 @@
   #    dedicatedServer.openFirewall = true; # Open ports in the firewall for Source Dedicated Server
   #  };
 
+  age.identityPaths = [ "/etc/agenix/host-pq.agekey" ];
+
   hokage = {
     hostName = "pluto";
     programs.hex.shortcut = "scrolllock";

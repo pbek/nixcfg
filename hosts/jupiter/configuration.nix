@@ -37,6 +37,8 @@
     intelBusId = "PCI:0:2:0";
   };
 
+  age.identityPaths = [ "/etc/agenix/host-pq.agekey" ];
+
   hokage = {
     hostName = "jupiter";
     cache.sources = [ "home" ];

@@ -126,6 +126,8 @@ in
     enable = true;
   };
 
+  age.identityPaths = [ "/etc/agenix/host-pq.agekey" ];
+
   hokage = {
     hostName = "gaia";
     programs.hex.shortcut = "scrolllock";

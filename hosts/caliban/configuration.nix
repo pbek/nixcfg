@@ -88,6 +88,8 @@ in
     ];
   };
 
+  age.identityPaths = [ "/etc/agenix/host-pq.agekey" ];
+
   hokage = {
     programs.hex.shortcut = "scrolllock";
     memory-swap.enable = false;

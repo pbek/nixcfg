@@ -13,6 +13,8 @@
     ./disk-config.zfs.nix
   ];
 
+  age.identityPaths = [ "/etc/agenix/host-pq.agekey" ];
+
   hokage = {
     hostName = "hyperion";
     lowBandwidth = true;

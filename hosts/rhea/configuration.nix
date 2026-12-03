@@ -29,6 +29,8 @@
     systemctl restart docker
   '';
 
+  age.identityPaths = [ "/etc/agenix/host-pq.agekey" ];
+
   hokage = {
     hostName = "rhea";
     lowBandwidth = true;

@@ -29,6 +29,8 @@
   # Increase the console font size for kmscon
   services.kmscon.config."font-size" = 18;
 
+  age.identityPaths = [ "/etc/agenix/host-pq.agekey" ];
+
   hokage = {
     hostName = "sinope";
     tugraz.enable = true;
