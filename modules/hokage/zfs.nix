@@ -1,6 +1,5 @@
 {
   config,
-  inputs,
   pkgs,
   lib,
   ...
@@ -8,16 +7,6 @@
 let
   inherit (config) hokage;
   cfg = hokage.zfs;
-  isServer = hokage.role == "server-home" || hokage.role == "server-remote";
-  # Keep the kernel and ZFS packages on the same nixpkgs revision.
-  kernelPkgs =
-    if isServer then
-      pkgs
-    else
-      import inputs.nixpkgs-linux-7-2 {
-        inherit (pkgs.stdenv.hostPlatform) system;
-        inherit (pkgs) config;
-      };
   datasetRootPart =
     if cfg.datasetRootName != "" then
       "/${cfg.datasetRootName}"
@@ -61,13 +50,8 @@ in
     };
     maxKernelVersion = lib.mkOption {
       type = lib.types.package;
-      # Servers use maintained Linux 6.18 LTS. Keep the temporary 7.2 pin
-      # elsewhere until ZFS supports 7.3; see https://github.com/openzfs/zfs/releases.
-      default =
-        if isServer then
-          kernelPkgs.linuxPackages_6_18.kernel
-        else
-          kernelPkgs.linuxKernel.packages.linux_7_2.kernel;
+      # OpenZFS 2.4.5 supports up to Linux 7.3.
+      default = pkgs.linuxKernel.packages.linux_7_3.kernel;
       description = "Maximum allowed kernel package for ZFS";
       readOnly = true;
     };
@@ -92,21 +76,19 @@ in
   config = lib.mkIf cfg.enable {
     services.zfs.autoScrub.enable = true;
     networking.hostId = cfg.hostId;
+    nixpkgs.overlays = [ (import ./overlays/zfs-2.4.5.nix) ];
 
     # Use the latest kernel version possible for ZFS or the latest kernel
     hokage.kernel.requirements = [ cfg.maxKernelVersion ];
 
     boot = {
-      # Prefer the ZFS package set over the shared selector's mkDefault,
-      # while allowing hosts to extend it for custom kernel modules.
-      kernelPackages = lib.mkOverride 900 (kernelPkgs.linuxPackagesFor hokage.kernel.selectedKernel);
       # Set maximum ARC size to prevent the Early OOM from killing processes
       # https://wiki.nixos.org/wiki/ZFS#Tuning_Adaptive_Replacement_Cache_size
       kernelParams = [ "zfs.zfs_arc_max=${builtins.toString cfg.arcMax}" ];
 
       supportedFilesystems = [ "zfs" ];
       zfs.requestEncryptionCredentials = lib.mkIf cfg.encrypted true;
-      zfs.package = if cfg.useUnstable then kernelPkgs.zfs_unstable else kernelPkgs.zfs;
+      zfs.package = if cfg.useUnstable then pkgs.zfs_unstable else pkgs.zfs;
       zfs.devNodes = lib.mkIf (cfg.devNodes != "") cfg.devNodes;
       # Silence warning https://github.com/nix-community/disko/issues/1255
       zfs.forceImportRoot = true;
