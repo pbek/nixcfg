@@ -4,28 +4,7 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
-{
-  lib,
-  pkgs,
-  ...
-}:
-let
-  # Snapshot used by the S3 resume test: Linux 7.2.11 and matching ZFS.
-  s3Pkgs =
-    import
-      (builtins.fetchTree {
-        type = "github";
-        owner = "nixos";
-        repo = "nixpkgs";
-        rev = "02c087f3fe673c9e317f206a627cb6b910336dbe";
-        narHash = "sha256-IoNisKcGbUjdd45qCqywGMCYmZ5EnkxezvLII0FWwNA=";
-      })
-      {
-        inherit (pkgs.stdenv.hostPlatform) system;
-        inherit (pkgs) config;
-      };
-  s3KernelPackages = s3Pkgs.linuxKernel.packages.linux_7_2;
-in
+{ pkgs, ... }:
 {
   imports = [
     ./disk-config.zfs.nix
@@ -86,12 +65,6 @@ in
   # https://wiki.nixos.org/wiki/AMD_GPU
   services.xserver.videoDrivers = [ "amdgpu" ];
   boot.initrd.kernelModules = [ "amdgpu" ];
-
-  # Later 7.2 kernels failed to restore AMDGPU firmware after S3 on this host.
-  hokage.kernel.maxVersion = s3KernelPackages.kernel;
-  # Keep the kernel, ZFS module and ZFS userspace on the same snapshot.
-  boot.kernelPackages = s3KernelPackages;
-  boot.zfs.package = lib.mkForce s3Pkgs.zfs;
 
   # AMD GPU kernel parameters to fix suspend/resume issues
   # - amdgpu.gpu_recovery=1: Enable GPU recovery mechanisms
