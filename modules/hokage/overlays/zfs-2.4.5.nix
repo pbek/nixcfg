@@ -6,11 +6,11 @@ let
   bump =
     pkg:
     if pkg.version == "2.4.4" then
-      pkg.override {
-        # Update the release arguments passed to the upstream generic builder.
+      pkg.override (original: {
+        # Keep the caller's scope so the kernel build gets its module signing flags.
         callPackage =
           path: args: release:
-          final.callPackage path (builtins.removeAttrs args [ "callPackage" ]) (
+          original.callPackage path (args // { inherit (original) callPackage; }) (
             release
             // {
               version = "2.4.5";
@@ -18,7 +18,7 @@ let
               hash = "sha256-rKMz08ypffHFvbgcCWW8SYW+xotu65tZ6g1fai4XFu0=";
             }
           );
-      }
+      })
     else
       pkg;
 in
