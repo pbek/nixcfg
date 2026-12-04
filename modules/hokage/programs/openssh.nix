@@ -18,6 +18,7 @@ in
 
       settings.X11Forwarding = true;
       settings.PasswordAuthentication = false;
+      settings.KbdInteractiveAuthentication = false;
       settings.PermitRootLogin = lib.mkForce "no";
 
       # To use with nixos-anywhere you need to use this settings

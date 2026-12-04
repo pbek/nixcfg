@@ -23,6 +23,7 @@ in
       enable = true;
       openFirewall = lib.mkForce true;
       settings.PasswordAuthentication = false;
+      settings.KbdInteractiveAuthentication = false;
       settings.PermitRootLogin = lib.mkForce "no";
     };
 
