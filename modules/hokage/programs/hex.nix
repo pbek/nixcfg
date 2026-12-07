@@ -28,8 +28,8 @@ in
     };
     shortcut = lib.mkOption {
       type = lib.types.nullOr lib.types.str;
-      default = null;
-      example = "scrolllock";
+      default = "ctrl+alt+space";
+      example = "ctrl+alt+d";
       description = "Hex dictation shortcut. Leave null to preserve Hex's existing shortcut or application default.";
     };
   };
@@ -46,6 +46,10 @@ in
           settings = {
             # Equivalent to `hex labs on special-keys`.
             "labs.standalone_special_keys" = lib.mkDefault true;
+            "labs.second_dictation_shortcut" = lib.mkDefault true;
+            second_dictation_hotkey = lib.mkDefault "scrolllock";
+            "labs.terminal_paste_shortcut" = lib.mkDefault true;
+            terminal_paste_hotkey = lib.mkDefault "ctrl+alt+shift+space";
             "dictation_processing.default_mode" = lib.mkDefault {
               name = "Global";
               replacements = map (matched_phrase: {
