@@ -54,7 +54,7 @@ in
         #      };
         configs = {
           default = {
-            search_shortcut = "ALT+SHIFT+SPACE";
+            search_shortcut = "CTRL+ALT+SHIFT+E";
             keyboard_layout = {
               layout = "de";
             };
