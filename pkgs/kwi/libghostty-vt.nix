@@ -8,9 +8,9 @@
   zig_0_17,
 }:
 
-# Match the released VT API used by upstream Kwi, independently of the Ghostty app.
+# Use a released VT library compatible with Kwi, independently of the Ghostty app.
 let
-  version = "1.0.1";
+  version = "1.0.2";
   deps = fetchzip {
     url = "https://release.files.ghostty.org/libghostty-vt/${version}/libghostty-vt-${version}-deps.tar.gz";
     hash = "sha256-bqi6TjqxfMtLYyStfHeqZBPsapfdJHVT3ILxL7u+kEQ=";
@@ -21,7 +21,7 @@ stdenv.mkDerivation {
   inherit version;
   src = fetchurl {
     url = "https://release.files.ghostty.org/libghostty-vt/${version}/libghostty-vt-${version}.tar.gz";
-    hash = "sha256-Mz386XZB75tTa7ngiQethquqraUOj3QXtw2ShK3vN6o=";
+    hash = "sha256-Hcr6ijNX86a79PJpbmHeYRQAxUaVGHFnk9//018Aiz4=";
   };
 
   strictDeps = true;
