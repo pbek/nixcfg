@@ -7,6 +7,8 @@
 let
   cfg = config.hokage.catppuccin;
   inherit (config) hokage;
+  consolePalette =
+    (lib.importJSON "${inputs.catppuccin-palette.outPath}/palette.json").${cfg.flavor}.colors;
 in
 {
   options.hokage.catppuccin = {
@@ -26,6 +28,30 @@ in
   };
 
   config = lib.mkIf cfg.enable {
+    # Bootvine uses ANSI colors on a Linux virtual console, including in the initrd.
+    console.colors = lib.mkIf (config.services.bootvine.enable or false) (
+      lib.mkDefault (
+        map (name: lib.removePrefix "#" consolePalette.${name}.hex) [
+          "base"
+          "red"
+          "green"
+          "yellow"
+          "blue"
+          "mauve"
+          "teal"
+          "subtext1"
+          "surface2"
+          "red"
+          "green"
+          "yellow"
+          "blue"
+          "pink"
+          "teal"
+          "text"
+        ]
+      )
+    );
+
     home-manager.users = lib.genAttrs hokage.usersWithRoot (
       _userName:
       { config, ... }:

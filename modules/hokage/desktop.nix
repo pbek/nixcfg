@@ -11,6 +11,8 @@ let
 in
 {
   config = lib.mkIf (hokage.role == "desktop") {
+    services.bootvine.enable = lib.mkDefault true;
+
     # Enable memtest86 based on bootloader
     boot.loader.systemd-boot.memtest86.enable = lib.mkIf config.boot.loader.systemd-boot.enable true;
     boot.loader.grub.memtest86.enable = lib.mkIf config.boot.loader.grub.enable true;

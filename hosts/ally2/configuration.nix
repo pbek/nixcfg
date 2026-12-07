@@ -15,6 +15,8 @@
     "/crypto_keyfile.bin" = null;
   };
 
+  services.bootvine.enable = true;
+
   hokage = {
     hostName = "ally2";
     role = "ally";
