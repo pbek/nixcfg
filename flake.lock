@@ -450,11 +450,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1794228184,
-        "narHash": "sha256-87qIvN/LqAfwRAt12FFKgm7PjlGnO7tYX0YdN2yMPrs=",
+        "lastModified": 1796646644,
+        "narHash": "sha256-K+f/Inezqo9I5OHp84FyhbLTAjEnxZ00M6spX/pk3Rk=",
         "owner": "qownnotes",
         "repo": "qownnotes-tui",
-        "rev": "9b6568d6b1d9e49578730e805e78c04f491942ff",
+        "rev": "fe78b758c128da7a497a845857a99f03faa973d6",
         "type": "github"
       },
       "original": {
