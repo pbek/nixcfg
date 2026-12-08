@@ -35,11 +35,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "kwi";
-  version = "0.1.0";
+  version = "0.2.0";
 
   src = fetchurl {
     url = "https://download.kde.org/stable/kwi/${finalAttrs.version}/kwi-${finalAttrs.version}.tar.xz";
-    hash = "sha256-ZCluPv87UbHA/c0NJbJEGyBTcqFzMPOt56fmE7SYBqc=";
+    hash = "sha256-z35/hSx4r/dtVaZQZJNi5Jg7dFfgTF/LCFrsxYCnrsY=";
   };
 
   strictDeps = true;
