@@ -52,7 +52,9 @@ in
           hangingIndent = true;
           showLineNumbers = true;
           showMarkdownImagePreviews = true;
+          showNoteTextStats = true;
         };
+        General.enableSavedSearchesAutoCompletion = false;
       };
       description = "Settings for QOwnNotes.override.conf";
       example = {
