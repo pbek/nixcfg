@@ -1,6 +1,11 @@
-{ inputs, allOverlays, ... }:
 {
-  nixos.profiles.common.imports = [
+  config,
+  inputs,
+  allOverlays,
+  ...
+}:
+{
+  nixos.profiles.common.modules = [
     inputs.home-manager.nixosModules.home-manager
     inputs.catppuccin.nixosModules.catppuccin
     {
@@ -11,6 +16,8 @@
       catppuccin.autoEnable = false;
     }
     inputs.agenix.nixosModules.age
-    ../../hokage
+    (import ../../hokage/lib/module.nix {
+      inherit (config.nixos.hokage) programModules;
+    })
   ];
 }

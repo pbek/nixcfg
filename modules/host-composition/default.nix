@@ -17,12 +17,13 @@ lib.mapAttrs (
   _: host:
   lib.nixosSystem {
     inherit system;
-    modules = [
-      host.profile
-      (host.directory + "/hardware-configuration.nix")
-      (host.directory + "/configuration.nix")
-    ]
-    ++ host.extraModules;
-    specialArgs = commonArgs;
+    modules =
+      host.profile.modules
+      ++ [
+        (host.directory + "/hardware-configuration.nix")
+        (host.directory + "/configuration.nix")
+      ]
+      ++ host.extraModules;
+    specialArgs = commonArgs // host.profile.specialArgs;
   }
 ) evaluated.config.nixos.hosts

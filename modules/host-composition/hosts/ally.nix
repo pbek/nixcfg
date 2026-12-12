@@ -4,6 +4,6 @@
   nixos.hosts.ally = {
     directory = ../../../hosts/ally;
     profile = config.nixos.profiles.desktop;
-    extraModules = [ config.nixos.profiles.rogAlly ];
+    extraModules = [ config.nixos.addons.rogAlly ];
   };
 }

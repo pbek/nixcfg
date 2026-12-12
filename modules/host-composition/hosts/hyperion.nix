@@ -4,6 +4,6 @@
   nixos.hosts.hyperion = {
     directory = ../../../hosts/hyperion;
     profile = config.nixos.profiles.desktop;
-    extraModules = [ config.nixos.profiles.disko ];
+    extraModules = [ config.nixos.addons.disko ];
   };
 }

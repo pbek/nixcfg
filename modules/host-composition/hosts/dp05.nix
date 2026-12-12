@@ -4,6 +4,6 @@
   nixos.hosts.dp05 = {
     directory = ../../../hosts/dp05;
     profile = config.nixos.profiles.desktop;
-    extraModules = [ config.nixos.profiles.disko ];
+    extraModules = [ config.nixos.addons.disko ];
   };
 }

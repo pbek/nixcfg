@@ -6,14 +6,13 @@
 }:
 {
   nixos.profiles.desktop = {
-    imports = [
-      config.nixos.profiles.common
+    modules = config.nixos.profiles.common.modules ++ [
       { home-manager.sharedModules = [ inputs.plasma-manager.homeModules.plasma-manager ]; }
       inputs.nixbit.nixosModules.nixbit
       inputs.uncrash.nixosModules.uncrash
       inputs.zfsguard.nixosModules.default
     ];
-    _module.args = {
+    specialArgs = {
       inherit system;
       inherit (inputs) nix-jetbrains-plugins;
     };
