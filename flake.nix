@@ -50,17 +50,8 @@
   outputs =
     {
       self,
-      home-manager,
       nixpkgs,
       nixpkgs-stable,
-      agenix,
-      disko,
-      nixos-hardware,
-      plasma-manager,
-      nixbit,
-      uncrash,
-      catppuccin,
-      nix-jetbrains-plugins,
       ...
     }@inputs:
 
@@ -106,59 +97,6 @@
         });
       };
       allOverlays = validOverlays ++ [ overlays-nixpkgs ];
-      commonModules = [
-        home-manager.nixosModules.home-manager
-        catppuccin.nixosModules.catppuccin
-        (_: {
-          nixpkgs.overlays = allOverlays;
-          # Let tools such as Nixbit identify the activated configuration.
-          system.configurationRevision = self.rev or self.dirtyRev or null;
-          # Suppress catppuccin autoEnable migration warning; actual theming is
-          # handled per-user in modules/hokage/catppuccin.nix.
-          catppuccin.autoEnable = false;
-        })
-        # We still need the age module for servers, because it needs to evaluate "age" in the services
-        agenix.nixosModules.age
-        ./modules/hokage
-      ];
-      commonServerModules = commonModules ++ [
-        { }
-      ];
-      commonDesktopModules = commonModules ++ [
-        { home-manager.sharedModules = [ plasma-manager.homeModules.plasma-manager ]; }
-        nixbit.nixosModules.nixbit
-        uncrash.nixosModules.uncrash
-        inputs.zfsguard.nixosModules.default
-        # nix-jetbrains-plugins.nixosModules.default
-      ];
-      mkDesktopHost =
-        hostName: extraModules:
-        nixpkgs.lib.nixosSystem {
-          inherit system;
-          modules =
-            commonDesktopModules
-            ++ [
-              ./hosts/${hostName}/hardware-configuration.nix
-              ./hosts/${hostName}/configuration.nix
-            ]
-            ++ extraModules;
-          specialArgs = self.commonArgs // {
-            inherit system nix-jetbrains-plugins;
-          };
-        };
-      mkServerHost =
-        hostName: extraModules:
-        nixpkgs.lib.nixosSystem {
-          inherit system;
-          modules =
-            commonServerModules
-            ++ [
-              ./hosts/${hostName}/hardware-configuration.nix
-              ./hosts/${hostName}/configuration.nix
-            ]
-            ++ extraModules;
-          specialArgs = self.commonArgs;
-        };
       pkgs = import nixpkgs {
         inherit system;
         config.allowUnfree = true;
@@ -180,67 +118,9 @@
         default = import ./modules/hokage;
       };
 
-      nixosConfigurations = {
-        # Office Work PC
-        gaia = mkDesktopHost "gaia" [ ];
-        # Livingroom PC
-        venus = mkDesktopHost "venus" [ disko.nixosModules.disko ];
-        # Asus Vivobook Laptop
-        rhea = mkDesktopHost "rhea" [ ];
-        # Acer Aspire 5 Laptop
-        hyperion = mkDesktopHost "hyperion" [ disko.nixosModules.disko ];
-        # Asus ROG Ally (using NixOS)
-        ally2 = mkDesktopHost "ally2" [
-          nixos-hardware.nixosModules.asus-ally-rc71l
-          disko.nixosModules.disko
-        ];
-        # TUG VM
-        astra = mkDesktopHost "astra" [ disko.nixosModules.disko ];
-        mercury = mkDesktopHost "mercury" [ disko.nixosModules.disko ];
-        # TU Work PC
-        caliban = mkDesktopHost "caliban" [
-          disko.nixosModules.disko
-        ];
-        # TU HP EliteBook Laptop 840 G5
-        sinope = mkDesktopHost "sinope" [ ];
-        # Netcup Server netcup01
-        netcup01 = mkServerHost "netcup01" [ disko.nixosModules.disko ];
-        # Netcup Server netcup02
-        netcup02 = mkServerHost "netcup02" [ disko.nixosModules.disko ];
-        # Home Server home01
-        home01 = mkServerHost "home01" [ disko.nixosModules.disko ];
-        # Server moobox01 for Alex
-        moobox01 = mkServerHost "moobox01" [ disko.nixosModules.disko ];
-        # Asus Laptop
-        jupiter = mkDesktopHost "jupiter" [ ];
-        # Asus ROG Ally (usually using Windows)
-        ally = mkDesktopHost "ally" [ nixos-hardware.nixosModules.asus-ally-rc71l ];
-        # PC Garage
-        pluto = mkDesktopHost "pluto" [ ];
-        # macBook
-        neptun = mkDesktopHost "neptun" [ disko.nixosModules.disko ];
-        # TU "Guest" HP EliteBook Laptop 840 G5
-        dp01 = mkDesktopHost "dp01" [ ];
-        # TU ThinkBook Manuel
-        dp02 = mkDesktopHost "dp02" [ ];
-        # TU ThinkBook Andrea
-        dp03 = mkDesktopHost "dp03" [ disko.nixosModules.disko ];
-        # TU Thinkstation Andrea
-        dp04 = mkDesktopHost "dp04" [ disko.nixosModules.disko ];
-        # TU Thinkbook Tobias
-        dp05 = mkDesktopHost "dp05" [ disko.nixosModules.disko ];
-        # TU ThinkBook Shiva
-        dp06 = mkDesktopHost "dp06" [ disko.nixosModules.disko ];
-        # TU Laptop Arslan - Lenovo Yoga Pro 9i
-        dp07 = mkDesktopHost "dp07" [ disko.nixosModules.disko ];
-        # TU Gaming Station - ThinkCentre M720q
-        dp08 = mkDesktopHost "dp08" [ disko.nixosModules.disko ];
-        # TU Laptop Ruxandra - Lenovo ThinkBook
-        dp09 = mkDesktopHost "dp09" [ disko.nixosModules.disko ];
-        # Home PC Shiva
-        dp10 = mkDesktopHost "dp10" [ disko.nixosModules.disko ];
-        # TU Laptop Vici - Lenovo ThinkBook
-        dp11 = mkDesktopHost "dp11" [ disko.nixosModules.disko ];
+      nixosConfigurations = import ./modules/host-composition {
+        inherit inputs system allOverlays;
+        inherit (self) commonArgs;
       };
 
       checks.x86_64-linux = {

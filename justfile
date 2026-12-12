@@ -58,17 +58,17 @@ check-high-memory:
 check-trace-high-memory:
     nix flake check --no-build --show-trace
 
-# Check all hosts configured in the flake.nix
+# Check all hosts exposed by the flake
 [group('build')]
 check-all:
     #!/usr/bin/env bash
-    echo "🔍 Checking all hosts configured in flake.nix..."
+    echo "🔍 Checking all hosts exposed by the flake..."
 
-    # Extract host names from flake.nix nixosConfigurations
+    # Extract host names from the nixosConfigurations output
     hosts=($(nix eval --raw .#nixosConfigurations --apply 'pkgs: builtins.concatStringsSep " " (builtins.attrNames pkgs)'))
 
     if [ ${#hosts[@]} -eq 0 ]; then
-        echo "❌ No hosts found in flake.nix"
+        echo "❌ No hosts found in nixosConfigurations"
         exit 1
     fi
 

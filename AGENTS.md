@@ -13,28 +13,32 @@ This file is a quick orientation guide for coding agents working in this reposit
 
 There are two places to care about:
 
-1. Host declarations in `flake.nix`:
-   - `nixosConfigurations.<host> = mkDesktopHost ...` or `mkServerHost ...`
-   - This is the authoritative list of buildable hosts.
+1. Host registrations in `modules/host-composition/hosts/<host>.nix`:
+   - Set `nixos.hosts.<host>` with a `directory`, a base `profile`, and any `extraModules`.
+   - The registration key becomes the host name in the flake's `nixosConfigurations` output.
 2. Per-host files in `hosts/<host>/`:
    - `configuration.nix` (required)
-   - `hardware-configuration.nix` (typically required)
+   - `hardware-configuration.nix` (required)
    - Optional disk layouts like `disk-config.zfs.nix`, `disk-config.ext4.nix`, `disk-config.bcachefs.nix`
    - Some hosts also have `vm.nix` and/or host-specific README/install scripts.
 
-If you add a host, update both `hosts/<host>/...` and `flake.nix`.
+If you add a host, create its configuration files and its registration.
 
 ## Host composition model
 
-- `mkDesktopHost` and `mkServerHost` are defined in `flake.nix`.
-- Both include shared module lists:
-  - `commonModules` -> home-manager, catppuccin, agenix, `./modules/hokage`, overlays.
-  - Desktop hosts additionally include desktop-oriented modules (for example plasma-manager, nixbit, uncrash, zfsguard).
-- Many hosts add `disko.nixosModules.disko` in their per-host module list.
+- `modules/host-composition/default.nix` auto-imports the other `.nix` files in
+  that directory tree into a top-level `lib.evalModules` evaluation. Those files
+  define named NixOS profiles or register a host under `nixos.hosts`.
+- The `common` profile includes Home Manager, Catppuccin, agenix, Hokage, and
+  overlays and is used directly by servers. The `desktop` profile builds on it
+  with Plasma Manager, Nixbit, Uncrash, and ZFSGuard.
+- Each host imports its base profile, hardware and host configuration files,
+  then any `extraModules` such as the `disko` or `rogAlly` profiles.
 
 ## Useful paths
 
-- `flake.nix`: inputs, overlays, host registry, checks, exported packages.
+- `flake.nix`: inputs, overlays, flake outputs, checks, exported packages.
+- `modules/host-composition/`: shared profiles and host registrations.
 - `hosts/`: per-machine configs.
 - `modules/hokage/`: shared NixOS options and defaults used by most machines.
 - `pkgs/`: local package definitions/overlays.
@@ -70,8 +74,8 @@ Prefer `just` recipes over inventing ad-hoc commands when possible.
 
 - Keep changes scoped to the relevant host/module/package.
 - If you add a new host option, prefer implementing it in `modules/hokage` so it is reusable.
-- If you add a host to `hosts/`, ensure `flake.nix` includes it in `nixosConfigurations`.
-- If changing shared behavior, consider impact on both desktop and server host constructors.
+- If you add a host to `hosts/`, ensure it appears in the flake's `nixosConfigurations` output.
+- If changing shared behavior, consider impact on both desktop and server hosts.
 
 ## Commit messages
 

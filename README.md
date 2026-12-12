@@ -26,9 +26,14 @@ Set your hostname and run the [install script](./install.sh):
 # Start with a fresh NixOS installation in ~/Code/nixcfg
 HOSTNAME=yourhostname bash <(curl -s https://raw.githubusercontent.com/pbek/nixcfg/main/install.sh)
 
-# Initially build and switch to new configuration for host "yourhostname" after you adapted flake.nix and your configuration.nix
+# Build and switch after creating the host configuration and registration described below.
 nix-shell -p git --run "sudo nixos-rebuild switch --flake .#yourhostname -L"
 ```
+
+For a new host, put its `configuration.nix` and `hardware-configuration.nix` in
+`hosts/<host>/`, then register it in `modules/host-composition/hosts/<host>.nix`.
+Use the `desktop` profile for desktops or `common` for servers, and add any
+extra modules the host needs. See [the host composition guide](AGENTS.md#host-composition-model).
 
 Afterward here are some useful commands:
 
