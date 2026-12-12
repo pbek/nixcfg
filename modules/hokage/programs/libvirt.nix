@@ -66,7 +66,7 @@ in
     );
 
     # Netcat with -U parameter for libvirt remote access
-    environment.systemPackages = mkIf (cfg.role == "host") (with pkgs; [ netcat-openbsd ]);
+    environment.systemPackages = mkIf (cfg.role == "host") [ (lib.hiPrio pkgs.netcat-openbsd) ];
 
     #
     # Guest configuration

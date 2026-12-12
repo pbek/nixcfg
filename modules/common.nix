@@ -227,7 +227,7 @@ in
         # television # fuzzy finder TUI
         # (callPackage ../../pkgs/television/package.nix { })
         zellij # terminal multiplexer (like tmux)
-        netcat-openbsd # Netcat with -U parameter for libvirt
+        (lib.hiPrio netcat-openbsd) # Prefer the nc with -U support for libvirt.
         nmap
         lazygit
         doggo # dig replacement
@@ -270,8 +270,11 @@ in
     capabilities = "cap_dac_read_search=+ep";
   };
 
-  # Enable memory-safe implementation of the sudo command
-  security.sudo-rs.enable = true;
+  security.sudo-rs = {
+    enable = true;
+    # Use the su manual that matches the sudo-rs implementation.
+    package = mkDefault (lib.hiPrio pkgs.sudo-rs);
+  };
 
   system = {
     # Create a symlink to the latest nixpkgs of the flake

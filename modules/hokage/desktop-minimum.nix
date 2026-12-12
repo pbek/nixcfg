@@ -28,6 +28,13 @@ in
     # Enable the X11 windowing system.
     services.xserver.enable = true;
 
+    # Prefer Xorg's shared documentation when both X servers are installed.
+    programs.xwayland.package = lib.mkIf config.services.xserver.enable (
+      lib.mkDefault (
+        lib.lowPrio (pkgs.xwayland.override { inherit (config.programs.xwayland) defaultFontPath; })
+      )
+    );
+
     # Enable the KDE Plasma Desktop Environment.
     # https://wiki.nixos.org/wiki/KDE
     services.displayManager.sddm.enable = lib.mkDefault true;
