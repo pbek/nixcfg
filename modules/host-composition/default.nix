@@ -7,7 +7,10 @@
 let
   inherit (inputs.nixpkgs) lib;
   evaluated = lib.evalModules {
-    modules = builtins.filter (path: path != ./default.nix && lib.hasSuffix ".nix" (toString path)) (
+    modules = [
+      ../features
+    ]
+    ++ builtins.filter (path: path != ./default.nix && lib.hasSuffix ".nix" (toString path)) (
       lib.filesystem.listFilesRecursive ./.
     );
     specialArgs = { inherit inputs system allOverlays; };

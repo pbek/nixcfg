@@ -35,10 +35,11 @@ If you add a host, create its configuration files and its registration.
 - Each host imports its base profile, hardware and host configuration files,
   then any `extraModules` such as the `disko` or `rogAlly` add-ons. Keep these
   modules in a flat ordered list: extra `imports` layers can change merge order.
-- Migrated features can define both NixOS and Home Manager modules in
-  `modules/features/` and register them in `modules/host-composition/features/`.
-  The Hokage adapter replaces migrated program modules in their original import
-  slots, and the public Hokage export keeps using the standalone fallbacks.
+- `modules/features/` contains top-level modules for Hokage's system, language,
+  and program features. A feature can contribute both NixOS and Home Manager
+  modules. The public Hokage export evaluates the same registry independently.
+- Keep each feature's registration key stable. The Hokage adapter uses the
+  original group and filename order so list-valued settings merge as before.
 
 ## Useful paths
 

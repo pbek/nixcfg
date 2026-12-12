@@ -17,7 +17,7 @@
     }
     inputs.agenix.nixosModules.age
     (import ../../hokage/lib/module.nix {
-      inherit (config.nixos.hokage) programModules;
+      featureModules = config.nixos.hokage.features;
     })
   ];
 }

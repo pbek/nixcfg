@@ -1,11 +1,10 @@
 {
-  programModules ? { },
+  featureModules,
 }:
 {
   config,
   lib,
   pkgs,
-  lib-utils,
   ...
 }:
 let
@@ -20,12 +19,10 @@ let
 in
 {
   imports =
-    builtins.map import (lib-utils.listNixFiles ../.)
-    ++ builtins.map import (lib-utils.listNixFiles ../languages)
-    # Replace migrated programs in place so their definitions keep the same merge order.
-    ++ builtins.map (path: programModules.${baseNameOf path} or (import path)) (
-      lib-utils.listNixFiles ../programs
-    )
+    # Retain Hokage's historical group and filename order for merged lists.
+    builtins.attrValues featureModules.system
+    ++ builtins.attrValues featureModules.languages
+    ++ builtins.attrValues featureModules.programs
     ++ [
       ../../common.nix
     ];

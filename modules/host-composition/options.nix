@@ -18,12 +18,6 @@ let
   };
 in
 {
-  options.homeManager.features = lib.mkOption {
-    type = lib.types.attrsOf moduleType;
-    default = { };
-    description = "Named Home Manager feature modules.";
-  };
-
   options.nixos = {
     profiles = lib.mkOption {
       type = lib.types.attrsOf profileType;
@@ -34,11 +28,6 @@ in
       type = lib.types.attrsOf moduleType;
       default = { };
       description = "Named optional NixOS modules.";
-    };
-    hokage.programModules = lib.mkOption {
-      type = lib.types.attrsOf moduleType;
-      default = { };
-      description = "Migrated Hokage program modules, keyed by their legacy filenames.";
     };
     hosts = lib.mkOption {
       type = lib.types.attrsOf (
