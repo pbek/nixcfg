@@ -81,7 +81,8 @@ let
       useClionPr =
         ideName == "clion" && !cfg.useStable && lib.versionOlder pkgs.clion.version "2026.3.0.2";
       jetbrainsPackages = if useClionPr then clionPrPackages else defaultJetbrainsPackages;
-      ide = jetbrainsPackages.jetbrains.${ideName};
+      # The older stable pin still exposes IDEs only under jetbrains.
+      ide = jetbrainsPackages.${ideName} or jetbrainsPackages.jetbrains.${ideName};
       # The pinned plugin catalog lacks 2026.3.0.2. Look up plugins using the
       # preceding build in the same IDE series, without changing the installed IDE.
       clionNeedsCatalogFallback = ideName == "clion" && ide.version == "2026.3.0.2";
