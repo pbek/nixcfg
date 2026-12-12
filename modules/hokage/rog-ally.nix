@@ -18,6 +18,7 @@ in
     # And in the lock screen, you need to click the "Enter" button once so the virtual keyboard appears
     # See https://github.com/NixOS/nixpkgs/issues/303526#issuecomment-2692831998
     services.desktopManager.plasma6.enable = true;
+    environment.plasma6.excludePackages = [ pkgs.kdePackages.spectacle ]; # Use the OCR-enabled build below.
     services.displayManager.defaultSession = "plasma";
     services.displayManager.plasma-login-manager.enable = true;
     services.displayManager.sddm.enable = false;

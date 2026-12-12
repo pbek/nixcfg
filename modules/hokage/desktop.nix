@@ -34,7 +34,7 @@ in
       let
         requiredPackages = [
         ];
-        optionalPackages = [
+        optionalPackages = lib.optional (!hokage.languages.cplusplus.enable) cmake ++ [
           #    smartgithg
           #    (pkgs.callPackage ../../pkgs/smartgithg/default.nix { })
           #    gittyup
@@ -55,11 +55,9 @@ in
           keepassxc
           gcc
           gdb
-          cmake
           kwi # GPU-accelerated KDE terminal
           chromium
           google-chrome
-          vscode
           (vscode-with-extensions.override {
             vscodeExtensions = with vscode-extensions; [
               github.copilot

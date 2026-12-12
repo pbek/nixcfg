@@ -58,6 +58,7 @@ in
 
     environment.plasma6.excludePackages = with pkgs.kdePackages; [
       baloo
+      spectacle # Use the OCR-enabled build below.
     ];
 
     # GTK themes are not applied in Wayland applications / Window Decorations missing / Cursor looks different
