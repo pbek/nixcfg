@@ -187,9 +187,7 @@
       age.identityPaths = [ "/etc/agenix/host-pq.agekey" ];
 
       hokage = {
-        hostName = "venus";
         memory-swap.enable = false;
-        role = "desktop";
         programs = {
           zerobyte = {
             enable = false;

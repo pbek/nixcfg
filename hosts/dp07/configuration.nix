@@ -36,7 +36,6 @@
         console.keyMap = "us";
 
         hokage = {
-          hostName = "dp07";
           userLogin = "arslan";
           userNameLong = "Arslan Khurshid";
           userNameShort = "Arslan";

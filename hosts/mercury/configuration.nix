@@ -29,7 +29,6 @@
         age.identityPaths = [ "/etc/agenix/host-pq.agekey" ];
 
         hokage = {
-          hostName = "mercury";
           termFontSize = 16.0;
           zfs = {
             enable = true;

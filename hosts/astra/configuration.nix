@@ -33,7 +33,6 @@
         age.identityPaths = [ "/etc/agenix/host-pq.agekey" ];
 
         hokage = {
-          hostName = "astra";
           termFontSize = 16.0;
           useGhosttyGtkFix = false;
           programs.hex.enable = false;

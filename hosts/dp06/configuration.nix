@@ -16,7 +16,6 @@
       ];
 
       hokage = {
-        hostName = "dp06";
         zfs.hostId = "79a86a3b";
       };
     };

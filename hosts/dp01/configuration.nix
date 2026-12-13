@@ -30,7 +30,6 @@
         ];
 
         hokage = {
-          hostName = "dp01";
           userLogin = "dp";
           # userNameLong = "dp";
           # userNameShort = "dp";

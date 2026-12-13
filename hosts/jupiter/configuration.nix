@@ -41,7 +41,6 @@
       age.identityPaths = [ "/etc/agenix/host-pq.agekey" ];
 
       hokage = {
-        hostName = "jupiter";
         cache.sources = [ "home" ];
         lowBandwidth = true;
 

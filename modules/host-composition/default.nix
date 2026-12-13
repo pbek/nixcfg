@@ -24,12 +24,13 @@ let
   };
 in
 lib.mapAttrs (
-  _: host:
+  hostName: host:
   lib.nixosSystem {
     inherit system;
     modules =
       host.profile.modules
       ++ [
+        { hokage.hostName = lib.mkDefault hostName; }
         host.hardware
         host.configuration
       ]

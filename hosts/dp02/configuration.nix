@@ -22,7 +22,6 @@
         boot.loader.efi.canTouchEfiVariables = true;
 
         hokage = {
-          hostName = "dp02";
           memory-swap.enable = false;
           userLogin = "mkocher";
           userNameLong = "Manuel Kocher";

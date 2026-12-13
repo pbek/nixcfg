@@ -62,7 +62,6 @@
         programs.steam.gamescopeSession.enable = true; # Integrates with programs.steam
 
         hokage = {
-          hostName = "dp08";
           userLogin = "dp";
           userNameLong = "DP";
           userNameShort = "DP";

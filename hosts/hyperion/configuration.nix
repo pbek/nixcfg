@@ -18,7 +18,6 @@
       age.identityPaths = [ "/etc/agenix/host-pq.agekey" ];
 
       hokage = {
-        hostName = "hyperion";
         lowBandwidth = true;
         useGhosttyGtkFix = false;
         cache.sources = [ "home" ];

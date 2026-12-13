@@ -3,7 +3,7 @@
 {
   nixos.hosts.netcup02 = {
     hardware = ./hardware-configuration.nix;
-    profile = config.nixos.profiles.common;
+    profile = config.nixos.profiles.serverRemote;
     extraModules = [ config.nixos.addons.disko ];
     configuration = {
       imports = [
@@ -32,8 +32,6 @@
       };
 
       hokage = {
-        hostName = "netcup02";
-        role = "server-remote";
         zfs = {
           hostId = "dafdad02";
           # Reduce memory usage

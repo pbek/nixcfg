@@ -43,7 +43,6 @@
         ];
 
         hokage = {
-          hostName = "neptun";
           # Re-enable once this host has its own post-quantum age recipient.
           useSecrets = false;
           lowBandwidth = true;

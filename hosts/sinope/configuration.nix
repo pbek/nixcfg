@@ -33,7 +33,6 @@
       age.identityPaths = [ "/etc/agenix/host-pq.agekey" ];
 
       hokage = {
-        hostName = "sinope";
         tugraz.enable = true;
         languages = {
           cplusplus.enable = false;

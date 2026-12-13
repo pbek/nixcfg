@@ -8,14 +8,12 @@
 {
   nixos.hosts.ally = {
     hardware = ./hardware-configuration.nix;
-    profile = config.nixos.profiles.desktop;
-    extraModules = [ config.nixos.addons.rogAlly ];
+    profile = config.nixos.profiles.rogAlly;
+    extraModules = [ config.nixos.addons.rogAllyHardware ];
     configuration = {
       imports = [ ];
 
       hokage = {
-        role = "ally";
-        hostName = "ally";
         useSecrets = false;
         zfs = {
           enable = true;

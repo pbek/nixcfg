@@ -135,7 +135,6 @@
         age.identityPaths = [ "/etc/agenix/host-pq.agekey" ];
 
         hokage = {
-          hostName = "gaia";
           memory-swap.enable = false;
           tugraz.enable = true;
           synth.enable = true;

@@ -3,7 +3,7 @@
 {
   nixos.hosts.moobox01 = {
     hardware = ./hardware-configuration.nix;
-    profile = config.nixos.profiles.common;
+    profile = config.nixos.profiles.serverRemote;
     extraModules = [ config.nixos.addons.disko ];
     configuration =
       {
@@ -33,8 +33,6 @@
         ];
 
         hokage = {
-          hostName = "moobox01";
-          role = "server-remote";
           userLogin = "cow";
           userNameLong = "cow";
           userNameShort = "cow";

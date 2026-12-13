@@ -36,7 +36,6 @@
         };
 
         hokage = {
-          hostName = "dp11";
           userLogin = "vici";
           userNameLong = "Victoria Graf";
           userNameShort = "Victoria";

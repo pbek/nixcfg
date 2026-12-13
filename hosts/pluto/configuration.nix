@@ -28,7 +28,6 @@
       age.identityPaths = [ "/etc/agenix/host-pq.agekey" ];
 
       hokage = {
-        hostName = "pluto";
         lowBandwidth = true;
         useGhosttyGtkFix = false;
         cache.sources = [ "home" ];

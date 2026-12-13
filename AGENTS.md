@@ -15,7 +15,8 @@ Each host lives under `hosts/<host>/`:
 
 - `configuration.nix` registers `nixos.hosts.<host>` with a `hardware` path, a
   base `profile`, the host's NixOS `configuration`, and any `extraModules`.
-  The registration key becomes the host name in the flake's `nixosConfigurations` output.
+  The registration key becomes the flake output name and the default
+  `hokage.hostName`; override the latter only if the machine needs a different name.
 - `hardware-configuration.nix` holds the hardware settings separately.
 - Standalone disk layouts, shared helper modules, and install files may live alongside them.
 
@@ -27,10 +28,11 @@ To add a host, create these two main files; no central registry edit is needed.
   and discovers shared profiles and add-ons under its own directory. All of
   these participate in the same top-level `lib.evalModules` evaluation.
 - The `common` profile includes Home Manager, Catppuccin, agenix, Hokage, and
-  overlays and is used directly by servers. The `desktop` profile builds on it
-  with Plasma Manager, Nixbit, Uncrash, and ZFSGuard.
+  overlays. `serverHome` and `serverRemote` build on it and default the Hokage
+  role. `desktop` adds Plasma Manager, Nixbit, Uncrash, and ZFSGuard; `rogAlly`
+  builds on `desktop` and defaults the role to `ally`.
 - Each host imports its base profile, hardware and host configuration files,
-  then any `extraModules` such as the `disko` or `rogAlly` add-ons. Keep these
+  then any `extraModules` such as the `disko` or `rogAllyHardware` add-ons. Keep these
   modules in a flat ordered list: extra `imports` layers can change merge order.
 - `modules/features/` contains top-level modules for Hokage's system, language,
   and program features. A feature can contribute both NixOS and Home Manager

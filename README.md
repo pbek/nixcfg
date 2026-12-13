@@ -32,8 +32,9 @@ nix-shell -p git --run "sudo nixos-rebuild switch --flake .#yourhostname -L"
 
 In `hosts/<host>/configuration.nix`, set `nixos.hosts.<host>` with the host's
 `configuration`, a `hardware` path pointing to `./hardware-configuration.nix`,
-and the `desktop` profile for desktops or `common` for servers. Add any
-`extraModules` the host needs. The flake discovers this file automatically.
+and a profile: `desktop`, `rogAlly`, `serverHome`, or `serverRemote`. Add any
+`extraModules` the host needs. The flake discovers this file automatically, and
+the registration key is the default hostname.
 See [the host composition guide](AGENTS.md#host-composition-model).
 
 Afterward here are some useful commands:

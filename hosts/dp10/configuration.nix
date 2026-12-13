@@ -23,7 +23,6 @@
       };
 
       hokage = {
-        hostName = "dp10";
         zfs.hostId = "e8fd4331";
         gaming.enable = true;
 

@@ -3,7 +3,7 @@
 {
   nixos.hosts.home01 = {
     hardware = ./hardware-configuration.nix;
-    profile = config.nixos.profiles.common;
+    profile = config.nixos.profiles.serverHome;
     extraModules = [ config.nixos.addons.disko ];
     configuration =
       {
@@ -192,8 +192,6 @@
         ];
 
         hokage = {
-          hostName = "home01";
-          role = "server-home";
           programs.libvirt.enable = true;
           programs.copilot-api.enable = true;
           services.nixhostforge.enable = true;
