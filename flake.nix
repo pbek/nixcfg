@@ -41,7 +41,7 @@
     qownnotes-tui.inputs.nixpkgs.follows = "nixpkgs";
     # Use Hex's upstream Home Manager module with our existing flake inputs.
     hex = {
-      url = "github:anomalyco/hex/v3.7.0";
+      url = "github:anomalyco/hex/v3.8.1";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
