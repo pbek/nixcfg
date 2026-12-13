@@ -10,7 +10,25 @@
       inherit (config) hokage;
     in
     {
-      config = lib.mkIf (hokage.role == "server-home" || hokage.role == "server-remote") {
+      options.hokage.server.variant = lib.mkOption {
+        type = lib.types.nullOr (
+          lib.types.enum [
+            "home"
+            "remote"
+          ]
+        );
+        internal = true;
+        description = "Server defaults selected by the host profile.";
+        # Standalone Hokage consumers still get the defaults from their role.
+        default =
+          {
+            server-home = "home";
+            server-remote = "remote";
+          }
+          .${hokage.role} or null;
+      };
+
+      config = lib.mkIf (hokage.server.variant != null) {
         # Also make snapshots of the docker dataset (not only home)
         services.sanoid = {
           datasets = {

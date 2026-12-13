@@ -9,7 +9,7 @@
       inherit (config) hokage;
     in
     {
-      config = lib.mkIf (hokage.role == "server-home") {
+      config = lib.mkIf (hokage.server.variant == "home") {
         # Firewall
         # https://wiki.nixos.org/wiki/Firewall
         networking.firewall = {

@@ -9,7 +9,7 @@
       inherit (config) hokage;
     in
     {
-      config = lib.mkIf (hokage.role == "server-remote") {
+      config = lib.mkIf (hokage.server.variant == "remote") {
         # Enable QEMU guest services (qemu-guest-agent) for Netcup
         services.qemuGuest.enable = true;
 

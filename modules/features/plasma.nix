@@ -1,4 +1,78 @@
+{ config, ... }:
+let
+  homeModule = config.homeManager.features.plasma;
+in
 {
+  homeManager.features.plasma =
+    { hokage, lib, ... }:
+    let
+      inherit (hokage) waylandSupport;
+      cfg = hokage.plasma;
+    in
+    {
+      # https://github.com/nix-community/plasma-manager/blob/trunk/examples/home.nix
+      programs.plasma = {
+        enable = true;
+
+        configFile = lib.mkIf hokage.useInternalInfrastructure {
+          "katerc"."General"."Show welcome view for new window" = false;
+          "katerc"."Kate Plugins".bookmarksplugin = true;
+          "katerc"."Kate Plugins".kategitblameplugin = true;
+          "katerc"."Kate Plugins".openlinkplugin = true;
+          "konsolerc"."Shortcuts".next-tab = "Alt+PgDown";
+          "konsolerc"."Shortcuts".previous-tab = "Alt+PgUp";
+        };
+
+        # ~/.config/kglobalshortcutsrc
+        shortcuts.kwin = {
+          "Expose" = "Meta+,";
+          "Switch to Desktop 1" = "Meta+1";
+          "Switch to Desktop 2" = "Meta+2";
+          "Switch to Desktop 3" = "Meta+3";
+          "Switch to Desktop 4" = "Meta+4";
+          "Window Move Center" = "Meta+C";
+          "Window to Next Screen" = "Meta+Shift+Right";
+          "Window to Previous Screen" = "Meta+Shift+Left";
+          "Window On All Desktops" = "Meta+A";
+          "Window Quick Tile Right" = "Meta+Right";
+          "Window Quick Tile Left" = "Meta+Left";
+          "Window Quick Tile Top" = "Meta+Up";
+          "Window Quick Tile Bottom" = "Meta+Down";
+          "Window Maximize" = "Meta+PgUp";
+        };
+      };
+
+      xdg.mimeApps = {
+        enable = true;
+        defaultApplications = {
+          "image/jpeg" = cfg.defaultImageApplication;
+          "image/png" = cfg.defaultImageApplication;
+          "image/webp" = cfg.defaultImageApplication;
+          "image/x-webp" = cfg.defaultImageApplication;
+          "text/html" = cfg.defaultBrowserApplication;
+          "application/xhtml+xml" = cfg.defaultBrowserApplication;
+          "x-scheme-handler/http" = cfg.defaultBrowserApplication;
+          "x-scheme-handler/https" = cfg.defaultBrowserApplication;
+        };
+      };
+
+      xdg.desktopEntries = lib.mkIf waylandSupport {
+        ferdium-wayland = {
+          name = "Ferdium Wayland";
+          genericName = "Messaging Client";
+          comment = "Desktop app bringing all your messaging services into one installable";
+          icon = "ferdium";
+          exec = "ferdium --ozone-platform=wayland --enable-features=WebRTCPipeWireCapturer,WaylandWindowDecorations";
+          terminal = false;
+          mimeType = [ "x-scheme-handler/ferdium" ];
+          categories = [
+            "Network"
+            "InstantMessaging"
+          ];
+        };
+      };
+    };
+
   nixos.hokage.features.system."plasma.nix" =
     {
       config,
@@ -124,71 +198,7 @@
             requiredPackages ++ utils.removePackagesByName optionalPackages excludePackages
           );
 
-        home-manager.users = lib.genAttrs hokage.users (_userName: {
-          # https://github.com/nix-community/plasma-manager/blob/trunk/examples/home.nix
-          programs.plasma = {
-            enable = true;
-
-            configFile = lib.mkIf hokage.useInternalInfrastructure {
-              "katerc"."General"."Show welcome view for new window" = false;
-              "katerc"."Kate Plugins".bookmarksplugin = true;
-              "katerc"."Kate Plugins".kategitblameplugin = true;
-              "katerc"."Kate Plugins".openlinkplugin = true;
-              "konsolerc"."Shortcuts".next-tab = "Alt+PgDown";
-              "konsolerc"."Shortcuts".previous-tab = "Alt+PgUp";
-            };
-
-            shortcuts = {
-              # ~/.config/kglobalshortcutsrc
-              kwin = {
-                "Expose" = "Meta+,";
-                "Switch to Desktop 1" = "Meta+1";
-                "Switch to Desktop 2" = "Meta+2";
-                "Switch to Desktop 3" = "Meta+3";
-                "Switch to Desktop 4" = "Meta+4";
-                "Window Move Center" = "Meta+C";
-                "Window to Next Screen" = "Meta+Shift+Right";
-                "Window to Previous Screen" = "Meta+Shift+Left";
-                "Window On All Desktops" = "Meta+A";
-                "Window Quick Tile Right" = "Meta+Right";
-                "Window Quick Tile Left" = "Meta+Left";
-                "Window Quick Tile Top" = "Meta+Up";
-                "Window Quick Tile Bottom" = "Meta+Down";
-                "Window Maximize" = "Meta+PgUp";
-              };
-            };
-          };
-
-          xdg.mimeApps = {
-            enable = true;
-            defaultApplications = {
-              "image/jpeg" = cfg.defaultImageApplication;
-              "image/png" = cfg.defaultImageApplication;
-              "image/webp" = cfg.defaultImageApplication;
-              "image/x-webp" = cfg.defaultImageApplication;
-              "text/html" = cfg.defaultBrowserApplication;
-              "application/xhtml+xml" = cfg.defaultBrowserApplication;
-              "x-scheme-handler/http" = cfg.defaultBrowserApplication;
-              "x-scheme-handler/https" = cfg.defaultBrowserApplication;
-            };
-          };
-
-          xdg.desktopEntries = lib.mkIf waylandSupport {
-            ferdium-wayland = {
-              name = "Ferdium Wayland";
-              genericName = "Messaging Client";
-              comment = "Desktop app bringing all your messaging services into one installable";
-              icon = "ferdium";
-              exec = "ferdium --ozone-platform=wayland --enable-features=WebRTCPipeWireCapturer,WaylandWindowDecorations";
-              terminal = false;
-              mimeType = [ "x-scheme-handler/ferdium" ];
-              categories = [
-                "Network"
-                "InstantMessaging"
-              ];
-            };
-          };
-        });
+        home-manager.users = lib.genAttrs hokage.users (_: homeModule { inherit hokage lib; });
       };
     };
 }

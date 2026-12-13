@@ -7,7 +7,7 @@
 {
   nixos.profiles.desktop = {
     modules = config.nixos.profiles.common.modules ++ [
-      { home-manager.sharedModules = [ inputs.plasma-manager.homeModules.plasma-manager ]; }
+      config.nixos.addons.plasma
       inputs.nixbit.nixosModules.nixbit
       inputs.uncrash.nixosModules.uncrash
       inputs.zfsguard.nixosModules.default
