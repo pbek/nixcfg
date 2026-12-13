@@ -6,10 +6,17 @@
 }:
 let
   inherit (inputs.nixpkgs) lib;
+  hostsDir = ../../hosts;
+  hostModules = builtins.filter builtins.pathExists (
+    lib.mapAttrsToList (name: _: hostsDir + "/${name}/configuration.nix") (
+      lib.filterAttrs (_: type: type == "directory") (builtins.readDir hostsDir)
+    )
+  );
   evaluated = lib.evalModules {
     modules = [
       ../features
     ]
+    ++ hostModules
     ++ builtins.filter (path: path != ./default.nix && lib.hasSuffix ".nix" (toString path)) (
       lib.filesystem.listFilesRecursive ./.
     );
@@ -23,8 +30,8 @@ lib.mapAttrs (
     modules =
       host.profile.modules
       ++ [
-        (host.directory + "/hardware-configuration.nix")
-        (host.directory + "/configuration.nix")
+        host.hardware
+        host.configuration
       ]
       ++ host.extraModules;
     specialArgs = commonArgs // host.profile.specialArgs;

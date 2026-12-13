@@ -4,37 +4,39 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
+{ config, ... }:
 {
+  nixos.hosts.rhea = {
+    hardware = ./hardware-configuration.nix;
+    profile = config.nixos.profiles.desktop;
+    configuration = {
+      imports = [ ];
 
-  ...
-}:
+      # Bootloader.
+      boot.loader.systemd-boot.enable = true;
+      boot.loader.efi.canTouchEfiVariables = true;
 
-{
-  imports = [ ];
+      # Setup keyfile
+      boot.initrd.secrets = {
+        "/crypto_keyfile.bin" = null;
+      };
 
-  # Bootloader.
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
+      # Restart network and docker after suspend
+      # I had issues with KDE Plasma detecting that there is network after suspend
+      powerManagement.resumeCommands = ''
+        nmcli n off
+        nmcli n on
+        systemctl restart docker
+      '';
 
-  # Setup keyfile
-  boot.initrd.secrets = {
-    "/crypto_keyfile.bin" = null;
-  };
+      age.identityPaths = [ "/etc/agenix/host-pq.agekey" ];
 
-  # Restart network and docker after suspend
-  # I had issues with KDE Plasma detecting that there is network after suspend
-  powerManagement.resumeCommands = ''
-    nmcli n off
-    nmcli n on
-    systemctl restart docker
-  '';
-
-  age.identityPaths = [ "/etc/agenix/host-pq.agekey" ];
-
-  hokage = {
-    hostName = "rhea";
-    lowBandwidth = true;
-    useGhosttyGtkFix = false;
-    cache.sources = [ "home" ];
+      hokage = {
+        hostName = "rhea";
+        lowBandwidth = true;
+        useGhosttyGtkFix = false;
+        cache.sources = [ "home" ];
+      };
+    };
   };
 }

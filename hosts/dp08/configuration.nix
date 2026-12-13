@@ -9,70 +9,79 @@
 # just boot-vm-no-kvm
 #
 
+{ config, ... }:
 {
-  pkgs,
-  ...
-}:
-{
-  imports = [
-    ./disk-config.zfs.nix
-  ];
+  nixos.hosts.dp08 = {
+    hardware = ./hardware-configuration.nix;
+    profile = config.nixos.profiles.desktop;
+    extraModules = [ config.nixos.addons.disko ];
+    configuration =
+      {
+        pkgs,
+        ...
+      }:
+      {
+        imports = [
+          ./disk-config.zfs.nix
+        ];
 
-  environment.systemPackages = with pkgs; [
-    # Video Player
-    mplayer
-    vlc
-    # Games
-    superTuxKart
-    superTux
-    brogue
-  ];
+        environment.systemPackages = with pkgs; [
+          # Video Player
+          mplayer
+          vlc
+          # Games
+          superTuxKart
+          superTux
+          brogue
+        ];
 
-  services.displayManager = {
-    autoLogin = {
-      enable = true;
-      user = "dp";
-    };
-  };
+        services.displayManager = {
+          autoLogin = {
+            enable = true;
+            user = "dp";
+          };
+        };
 
-  # Enable hardware accelerated graphics drivers
-  hardware.graphics.enable = true;
+        # Enable hardware accelerated graphics drivers
+        hardware.graphics.enable = true;
 
-  # Make the console font bigger
-  console.font = "${pkgs.terminus_font}/share/consolefonts/ter-u20n.psf.gz";
+        # Make the console font bigger
+        console.font = "${pkgs.terminus_font}/share/consolefonts/ter-u20n.psf.gz";
 
-  # Increase the console font size for kmscon
-  services.kmscon.config."font-size" = 26;
+        # Increase the console font size for kmscon
+        services.kmscon.config."font-size" = 26;
 
-  # Enable flatpak support
-  services.flatpak.enable = true;
+        # Enable flatpak support
+        services.flatpak.enable = true;
 
-  programs.gamescope = {
-    enable = true;
-    capSysNice = true;
-  };
+        programs.gamescope = {
+          enable = true;
+          capSysNice = true;
+        };
 
-  programs.steam.gamescopeSession.enable = true; # Integrates with programs.steam
+        programs.steam.gamescopeSession.enable = true; # Integrates with programs.steam
 
-  hokage = {
-    hostName = "dp08";
-    userLogin = "dp";
-    userNameLong = "DP";
-    userNameShort = "DP";
-    userEmail = "dp@tugraz";
-    useInternalInfrastructure = false;
-    useSecrets = false;
-    programs.espanso.enable = false;
-    programs.git.enableUrlRewriting = false;
+        hokage = {
+          hostName = "dp08";
+          userLogin = "dp";
+          userNameLong = "DP";
+          userNameShort = "DP";
+          userEmail = "dp@tugraz";
+          useInternalInfrastructure = false;
+          useSecrets = false;
+          programs.espanso.enable = false;
+          programs.git.enableUrlRewriting = false;
 
-    gaming = {
-      enable = true;
-      ryubing.highDpi = true;
-    };
+          gaming = {
+            enable = true;
+            ryubing.highDpi = true;
+          };
 
-    zfs = {
-      enable = true;
-      hostId = "1572555d";
-    };
+          zfs = {
+            enable = true;
+            hostId = "1572555d";
+          };
+        };
+      };
   };
 }

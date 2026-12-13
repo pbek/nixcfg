@@ -11,24 +11,21 @@ This file is a quick orientation guide for coding agents working in this reposit
 
 ## Where hosts are configured
 
-There are two places to care about:
+Each host lives under `hosts/<host>/`:
 
-1. Host registrations in `modules/host-composition/hosts/<host>.nix`:
-   - Set `nixos.hosts.<host>` with a `directory`, a base `profile`, and any `extraModules`.
-   - The registration key becomes the host name in the flake's `nixosConfigurations` output.
-2. Per-host files in `hosts/<host>/`:
-   - `configuration.nix` (required)
-   - `hardware-configuration.nix` (required)
-   - Optional disk layouts like `disk-config.zfs.nix`, `disk-config.ext4.nix`, `disk-config.bcachefs.nix`
-   - Some hosts also have `vm.nix` and/or host-specific README/install scripts.
+- `configuration.nix` registers `nixos.hosts.<host>` with a `hardware` path, a
+  base `profile`, the host's NixOS `configuration`, and any `extraModules`.
+  The registration key becomes the host name in the flake's `nixosConfigurations` output.
+- `hardware-configuration.nix` holds the hardware settings separately.
+- Standalone disk layouts, shared helper modules, and install files may live alongside them.
 
-If you add a host, create its configuration files and its registration.
+To add a host, create these two main files; no central registry edit is needed.
 
 ## Host composition model
 
-- `modules/host-composition/default.nix` auto-imports the other `.nix` files in
-  that directory tree into a top-level `lib.evalModules` evaluation. Those files
-  define named NixOS profiles or register a host under `nixos.hosts`.
+- `modules/host-composition/default.nix` imports `hosts/*/configuration.nix`
+  and discovers shared profiles and add-ons under its own directory. All of
+  these participate in the same top-level `lib.evalModules` evaluation.
 - The `common` profile includes Home Manager, Catppuccin, agenix, Hokage, and
   overlays and is used directly by servers. The `desktop` profile builds on it
   with Plasma Manager, Nixbit, Uncrash, and ZFSGuard.
@@ -44,7 +41,7 @@ If you add a host, create its configuration files and its registration.
 ## Useful paths
 
 - `flake.nix`: inputs, overlays, flake outputs, checks, exported packages.
-- `modules/host-composition/`: shared profiles and host registrations.
+- `modules/host-composition/`: shared profiles, add-ons, and host assembly.
 - `hosts/`: per-machine configs.
 - `modules/hokage/`: shared NixOS options and defaults used by most machines.
 - `pkgs/`: local package definitions/overlays.

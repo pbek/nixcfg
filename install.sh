@@ -42,4 +42,4 @@ echo "Switching to ssh git remote..."
 nix-shell -p git --run 'git remote set-url origin git@github.com:pbek/nixcfg.git'
 
 echo ""
-echo "Now edit 'flakes.nix' and add your host and 'hosts/${HOSTNAME}/configuration.nix' to style it like the rest of the hosts."
+echo "Now edit 'hosts/${HOSTNAME}/configuration.nix' to register the host and select its profile. See README.md."

@@ -33,9 +33,13 @@ in
       type = lib.types.attrsOf (
         lib.types.submodule {
           options = {
-            directory = lib.mkOption {
+            hardware = lib.mkOption {
               type = lib.types.path;
-              description = "Directory containing the host's NixOS and hardware configuration files.";
+              description = "Path to the host's hardware configuration.";
+            };
+            configuration = lib.mkOption {
+              type = moduleType;
+              description = "The host-specific NixOS module.";
             };
             profile = lib.mkOption {
               type = profileType;
