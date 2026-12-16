@@ -60,12 +60,7 @@
               kwi # GPU-accelerated KDE terminal
               chromium
               google-chrome
-              (vscode-with-extensions.override {
-                vscodeExtensions = with vscode-extensions; [
-                  github.copilot
-                  github.copilot-chat
-                ];
-              })
+              vscode # Ships Copilot and keeps user extensions writable.
               yubikey-manager
               pam_u2f
               yubico-pam
