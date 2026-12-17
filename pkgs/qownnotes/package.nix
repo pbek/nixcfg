@@ -28,11 +28,11 @@ assert lib.assertMsg (
 stdenv.mkDerivation (finalAttrs: {
   pname = "qownnotes";
   appname = "QOwnNotes";
-  version = "26.12.9";
+  version = "26.12.10";
 
   src = fetchurl {
     url = "https://github.com/pbek/QOwnNotes/releases/download/v${finalAttrs.version}/qownnotes-${finalAttrs.version}.tar.xz";
-    hash = "sha256-NpZBsmrkhv01hlA3Hr2WHZpLPCrWlz2it6mmIYl+lbQ=";
+    hash = "sha256-eDBStaQYHkxVoLyxvWrsjASMbTRqDrRo9mHy7Dlpuds=";
   };
 
   nativeBuildInputs = [
