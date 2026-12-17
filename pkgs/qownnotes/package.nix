@@ -48,6 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     qtPackages.qtbase
     qtPackages.qtdeclarative
+    qtPackages.qtimageformats
     qtPackages.qtsvg
     qtPackages.qtwebsockets
     botan3
