@@ -11,6 +11,7 @@ on:
       - "pkgs/openchamber/**"
       - "pkgs/libquotient-rust-crypto/**"
       - "overlays/openchamber.nix"
+      - "overlays/opencode.nix"
       - "modules/features/programs/zerobyte.nix"
       - "modules/features/desktop.nix"
       - "overlays/kate-fixes.nix"
