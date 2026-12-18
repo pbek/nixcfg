@@ -34,7 +34,7 @@
         home-manager.users = lib.genAttrs hokage.users (_userName: {
           programs = {
             # https://github.com/anomalyco/opencode
-            # Use "/connect" to connect to GitHub Copilot or Azure OpenAI
+            # Use "/connect" to connect to GitHub Copilot, Azure OpenAI, or LiteLLM
             opencode = {
               enable = true;
               package = pkgs.opencode;
@@ -82,9 +82,14 @@
                     };
                   };
                 };
-                # OpenCode 2 auto-discovers vLLM by polling http://127.0.0.1:8000/health every 30 seconds,
-                # which collides with local dev servers on port 8000; point it at an unused port instead
                 providers = {
+                  litellm = {
+                    name = "LiteLLM TU Graz (Dev)";
+                    settings.baseURL = "http://localhost:4000";
+                  };
+
+                  # OpenCode 2 auto-discovers vLLM by polling http://127.0.0.1:8000/health every 30 seconds,
+                  # which collides with local dev servers on port 8000; point it at an unused port instead
                   vllm = {
                     settings = {
                       baseURL = "http://127.0.0.1:1/v1";
