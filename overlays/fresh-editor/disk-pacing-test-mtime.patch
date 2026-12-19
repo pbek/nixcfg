@@ -1,0 +1,20 @@
+Give the test file a known old modification time before opening it. The
+workspace detects changes by comparing mtimes, and consecutive writes can
+otherwise share a timestamp.
+
+diff --git a/crates/fresh-editor/src/workspace_server/host/workspace.rs b/crates/fresh-editor/src/workspace_server/host/workspace.rs
+--- a/crates/fresh-editor/src/workspace_server/host/workspace.rs
++++ b/crates/fresh-editor/src/workspace_server/host/workspace.rs
+@@ -3730,6 +3730,12 @@ fn a_client_paces_the_look_at_disk_until_it_goes() {
+         let (dir, orch, s) = app(false);
+         let p = dir.path().join("a.txt");
+         std::fs::write(&p, "one\n").unwrap();
++        std::fs::OpenOptions::new()
++            .write(true)
++            .open(&p)
++            .unwrap()
++            .set_modified(std::time::UNIX_EPOCH)
++            .unwrap();
+         let (c, mut rx) = client(&orch);
+         let a = orch.ask(&c, "doc.open", &json!({"path": "a.txt"})).unwrap()["doc"]
+             .as_u64()
