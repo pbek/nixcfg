@@ -210,6 +210,8 @@
           enable = true;
           hostId = "dcdaca04";
           datasetRootName = "root";
+          arcMax = 2 * 1024 * 1024 * 1024;
+          arcDnodeLimit = 512 * 1024 * 1024;
         };
         cache.sources = [ "home" ];
       };

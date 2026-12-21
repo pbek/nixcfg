@@ -50,6 +50,12 @@
           default = 1536 * 1024 * 1024; # 1.5GB
           description = "Maximum size of ARC (Adaptive Replacement Cache) in bytes";
         };
+        arcDnodeLimit = mkOption {
+          type = types.nullOr types.ints.positive;
+          default = null;
+          example = 512 * 1024 * 1024;
+          description = "ARC dnode pruning threshold in bytes. Leave unset to use the OpenZFS default.";
+        };
         maxKernelVersion = lib.mkOption {
           type = lib.types.package;
           # OpenZFS 2.4.5 supports up to Linux 7.3.
@@ -86,7 +92,12 @@
         boot = {
           # Set maximum ARC size to prevent the Early OOM from killing processes
           # https://wiki.nixos.org/wiki/ZFS#Tuning_Adaptive_Replacement_Cache_size
-          kernelParams = [ "zfs.zfs_arc_max=${builtins.toString cfg.arcMax}" ];
+          kernelParams = [
+            "zfs.zfs_arc_max=${builtins.toString cfg.arcMax}"
+          ]
+          ++ lib.optional (
+            cfg.arcDnodeLimit != null
+          ) "zfs.zfs_arc_dnode_limit=${builtins.toString cfg.arcDnodeLimit}";
 
           supportedFilesystems = [ "zfs" ];
           zfs.requestEncryptionCredentials = lib.mkIf cfg.encrypted true;
