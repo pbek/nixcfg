@@ -84,7 +84,6 @@
       config = lib.mkIf cfg.enable {
         services.zfs.autoScrub.enable = true;
         networking.hostId = cfg.hostId;
-        nixpkgs.overlays = [ (import ../hokage/overlays/zfs-2.4.5.nix) ];
 
         # Use the latest kernel version possible for ZFS or the latest kernel
         hokage.kernel.requirements = [ cfg.maxKernelVersion ];
