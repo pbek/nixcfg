@@ -274,11 +274,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796197756,
-        "narHash": "sha256-WNjR6qU3LMKwaD61TEiFwaIN4fU+ESWpU6jcSp9NNXk=",
+        "lastModified": 1797925898,
+        "narHash": "sha256-jXIxnjG81aKEcJJkyGMWL6NnQeoyq2V+iICBB8TI+EI=",
         "owner": "pbek",
         "repo": "nixbit",
-        "rev": "19abcf0c0aebfac7d072e7b7d288d6fcd185a2f2",
+        "rev": "0bf39e507c16bdc704c0c65182be9f178ad9d806",
         "type": "github"
       },
       "original": {
