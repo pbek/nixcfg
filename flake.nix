@@ -135,7 +135,6 @@
           kwi
           qownnotes
           rustdesk-flutter
-          uutils-findutils
           wstunnel
           zerobyte
           ;

@@ -297,7 +297,6 @@ push:
     nix build .#rustdesk-flutter && attic push qownnotes ./result
     nix build .#fresh-editor && attic push qownnotes ./result
     nix build .#himalaya && attic push qownnotes ./result
-    nix build .#uutils-findutils && attic push qownnotes ./result
     nix build .#hex-dictation && attic push qownnotes ./result
     nix build .#opencode && attic push qownnotes ./result
     nix build .#openchamber && attic push qownnotes ./result

@@ -23,12 +23,6 @@
       #      builtins.genList (_: "_") (builtins.stringLength pkgs.coreutils.version)
       #    );
       #
-      #  findutils-name =
-      #    "finduutils"
-      #    + builtins.concatStringsSep "" (
-      #      builtins.genList (_: "_") (builtins.stringLength pkgs.findutils.version)
-      #    );
-      #
       #  diffutils-name =
       #    "diffuutils"
       #    + builtins.concatStringsSep "" (
@@ -54,7 +48,7 @@
           cpio
           curl
           uutils-diffutils
-          uutils-findutils
+          findutils
           gawk
           getent
           getconf
@@ -78,10 +72,9 @@
         ];
 
         #    environment.systemPackages = with pkgs; [
-        #      # Rust replacements for coreutils, findutils, and diffutils
+        #      # Rust replacements for coreutils and diffutils
         #      # https://discourse.nixos.org/t/how-to-use-uutils-coreutils-instead-of-the-builtin-coreutils/8904/24
         #      (lib.hiPrio uutils-coreutils-noprefix)
-        #      (lib.hiPrio uutils-findutils)
         #      (lib.hiPrio uutils-diffutils)
         #    ];
         #
@@ -104,16 +97,6 @@
         #          # Make the name length match so it builds
         #          name = coreutils-name;
         #          paths = [ pkgs.uutils-coreutils-noprefix ];
-        #        };
-        #      }
-        #      # findutils
-        #      {
-        #        # applications
-        #        oldDependency = pkgs.findutils;
-        #        newDependency = pkgs.symlinkJoin {
-        #          # Make the name length match so it builds
-        #          name = findutils-name;
-        #          paths = [ pkgs.uutils-findutils ];
         #        };
         #      }
         #      # diffutils

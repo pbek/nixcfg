@@ -119,10 +119,6 @@ jobs:
         run: |
           nix build .#himalaya && \
           nix-shell -p attic-client --run "attic push qownnotes ./result"
-      - name: Build and cache uutils-findutils package
-        run: |
-          nix build .#uutils-findutils && \
-          nix-shell -p attic-client --run "attic push qownnotes ./result"
       - name: Build and cache hex-dictation package
         run: |
           nix build .#hex-dictation && \
