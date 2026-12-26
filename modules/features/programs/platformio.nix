@@ -9,6 +9,8 @@
     let
       inherit (config) hokage;
       cfg = hokage.programs.platformio;
+      # The unstable PlatformIO build uses Flit 4 with Marshmallow 3.
+      platformioPkgs = pkgs.stable or pkgs;
 
       inherit (lib)
         mkEnableOption
@@ -21,12 +23,12 @@
 
       config = lib.mkIf cfg.enable {
         environment.systemPackages = with pkgs; [
-          platformio
+          platformioPkgs.platformio
           avrdude
         ];
 
         services.udev.packages = with pkgs; [
-          platformio-core
+          platformioPkgs.platformio-core
           openocd
         ];
       };
