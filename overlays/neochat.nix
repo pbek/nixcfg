@@ -31,8 +31,8 @@ in
             domain = "invent.kde.org";
             owner = "pbek";
             repo = "neochat";
-            rev = "a6df52dd8bc382da2ee2fd4ef81d97c0fdc88309";
-            hash = "sha256-um4QOjDvb7hDm+VsC3BMD80UYDe4k9K5fKP5EzX4zfg=";
+            rev = "a3616982a945bd0401223b4f45ca1927ff557f20";
+            hash = "sha256-MqKKYE5FSOv/m+8TzL4YjpQdFNGyGMO0d1IZB0GfYp8=";
           };
           # master requires this library; the packaged release does not yet use it.
           buildInputs = (old.buildInputs or [ ]) ++ [ neochatPackages.kirigami-app-components ];
