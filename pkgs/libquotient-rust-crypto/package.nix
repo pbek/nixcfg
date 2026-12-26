@@ -27,6 +27,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-QaJoWCcmX4LJ2RXUC6HnmKh0pxMfGJ/62nzfe+cpLAE=";
   };
 
+  patches = [ ./bypass-encrypted-media-http-cache.patch ];
+
   outputs = [
     "out"
     "dev"

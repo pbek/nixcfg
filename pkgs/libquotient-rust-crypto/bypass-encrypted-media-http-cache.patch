@@ -1,0 +1,20 @@
+diff --git a/Quotient/networkaccessmanager.cpp b/Quotient/networkaccessmanager.cpp
+--- a/Quotient/networkaccessmanager.cpp
++++ b/Quotient/networkaccessmanager.cpp
+@@ -190,6 +190,14 @@ QNetworkReply* NetworkAccessManager::createRequest(
+-    auto* implReply = QNetworkAccessManager::createRequest(op, rewrittenRequest);
+-    implReply->ignoreSslErrors(d.getIgnoredSslErrors());
+     const auto& fileMetadata = FileMetadataMap::lookup(query.queryItemValue(u"room_id"_s),
+                                                        query.queryItemValue(u"event_id"_s));
++    if (fileMetadata.isValid()) {
++        // Fetch encrypted attachments directly so a stale HTTP response
++        // cannot repeatedly fail verification against the event's file hash.
++        rewrittenRequest.setAttribute(QNetworkRequest::CacheLoadControlAttribute,
++                                      QNetworkRequest::AlwaysNetwork);
++        rewrittenRequest.setAttribute(QNetworkRequest::CacheSaveControlAttribute, false);
++    }
++
++    auto* implReply = QNetworkAccessManager::createRequest(op, rewrittenRequest);
++    implReply->ignoreSslErrors(d.getIgnoredSslErrors());
+     return new MxcReply(implReply, fileMetadata);
+ }
