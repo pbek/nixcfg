@@ -113,8 +113,10 @@
           enable = true;
           user = userLogin;
           ui.enable = true;
-          # package = (pkgs.callPackage ../../pkgs/handheld-daemon/package.nix { }).override {
-          # };
+          # Match upstream's Python distribution name for the metadata check.
+          package = pkgs.handheld-daemon.overridePythonAttrs (_: {
+            pname = "hhd";
+          });
         };
 
         # Enable Tailscale VPN
