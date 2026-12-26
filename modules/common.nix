@@ -214,7 +214,6 @@ in
         dust # disk usage (du) replacement
         duf # disk free (df) replacement
         dua # disk usage (du) replacement
-        ranger # midnight commander replacement (not really)
         ripgrep # grep replacement
         eza # ls replacement
         bat # less replacement with syntax highlighting
