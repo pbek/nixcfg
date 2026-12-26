@@ -1,0 +1,74 @@
+diff --git a/Quotient/events/filesourceinfo.cpp b/Quotient/events/filesourceinfo.cpp
+--- a/Quotient/events/filesourceinfo.cpp
++++ b/Quotient/events/filesourceinfo.cpp
+@@ -119,2 +119,5 @@ namespace {
+-    // A map from roomId/eventId pair to file source info
+-    QHash<std::pair<QString, QString>, EncryptedFileMetadata> infos;
++    struct EventMedia {
++        EncryptedFileMetadata file;
++        EncryptedFileMetadata thumbnail;
++    };
++    QHash<std::pair<QString, QString>, EventMedia> infos;
+@@ -128 +131,8 @@ void FileMetadataMap::add(const QString& roomId, const QString& eventId,
+-    infos.insert({ roomId, eventId }, fileMetadata);
++    infos[{ roomId, eventId }].file = fileMetadata;
++}
++
++void FileMetadataMap::addThumbnail(const QString& roomId, const QString& eventId,
++                                   const EncryptedFileMetadata& thumbnailMetadata)
++{
++    const QWriteLocker l(&lock);
++    infos[{ roomId, eventId }].thumbnail = thumbnailMetadata;
+@@ -141 +151,19 @@ EncryptedFileMetadata FileMetadataMap::lookup(const QString& roomId,
+-    return infos.value({ roomId, eventId });
++    const auto it = infos.constFind({ roomId, eventId });
++    return it != infos.cend() ? it->file : EncryptedFileMetadata{};
++}
++
++EncryptedFileMetadata FileMetadataMap::lookup(const QString& roomId, const QString& eventId,
++                                               const QUrl& mediaUrl)
++{
++    const QReadLocker l(&lock);
++    const auto it = infos.constFind({ roomId, eventId });
++    if (it == infos.cend())
++        return {};
++
++    // The request query identifies the room and event, not the media itself.
++    const auto ignoredParts = QUrl::RemoveQuery | QUrl::RemoveFragment;
++    if (it->file.url.matches(mediaUrl, ignoredParts))
++        return it->file;
++    if (it->thumbnail.url.matches(mediaUrl, ignoredParts))
++        return it->thumbnail;
++    return {};
+diff --git a/Quotient/events/filesourceinfo.h b/Quotient/events/filesourceinfo.h
+--- a/Quotient/events/filesourceinfo.h
++++ b/Quotient/events/filesourceinfo.h
+@@ -99,0 +100,2 @@ namespace FileMetadataMap {
++    QUOTIENT_API void addThumbnail(const QString& roomId, const QString& eventId,
++                                   const EncryptedFileMetadata& thumbnailMetadata);
+@@ -107,0 +110,2 @@ namespace FileMetadataMap {
++    QUOTIENT_API EncryptedFileMetadata lookup(const QString& roomId, const QString& eventId,
++                                              const QUrl& mediaUrl);
+diff --git a/Quotient/networkaccessmanager.cpp b/Quotient/networkaccessmanager.cpp
+--- a/Quotient/networkaccessmanager.cpp
++++ b/Quotient/networkaccessmanager.cpp
+@@ -191 +191 @@ QNetworkReply* NetworkAccessManager::createRequest(
+-                                                       query.queryItemValue(u"event_id"_s));
++                                                       query.queryItemValue(u"event_id"_s), url);
+diff --git a/Quotient/room.cpp b/Quotient/room.cpp
+--- a/Quotient/room.cpp
++++ b/Quotient/room.cpp
+@@ -1680,6 +1680,7 @@ Room::Private::moveEventsToTimeline(RoomEventsRange events,
+-                if (const auto fileContent = rme->get<EventContent::FileContentBase>())
+-                    std::visit(Overloads{ [this, &eId](const EncryptedFileMetadata& efm) {
+-                                             FileMetadataMap::add(id, eId, efm);
+-                                         },
+-                                          [](QUrl&&) {} },
+-                               fileContent->commonInfo().source);
++                if (const auto fileContent = rme->get<EventContent::FileContentBase>()) {
++                    const auto fileInfo = fileContent->commonInfo();
++                    if (const auto* metadata = std::get_if<EncryptedFileMetadata>(&fileInfo.source))
++                        FileMetadataMap::add(id, eId, *metadata);
++                    if (const auto* metadata = std::get_if<EncryptedFileMetadata>(&fileContent->thumbnail.source))
++                        FileMetadataMap::addThumbnail(id, eId, *metadata);
++                }
