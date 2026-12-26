@@ -1,0 +1,34 @@
+diff --git a/Quotient/room.cpp b/Quotient/room.cpp
+--- a/Quotient/room.cpp
++++ b/Quotient/room.cpp
+@@ -1646,0 +1647,14 @@ inline auto makeErrorStr(const Event& e, QByteArray msg)
++static void registerEncryptedMedia(const QString& roomId, const RoomEvent& event)
++{
++    const auto* message = eventCast<const RoomMessageEvent>(&event);
++    const auto fileContent = message ? message->get<EventContent::FileContentBase>() : nullptr;
++    if (!fileContent)
++        return;
++
++    const auto fileInfo = fileContent->commonInfo();
++    if (const auto* metadata = std::get_if<EncryptedFileMetadata>(&fileInfo.source))
++        FileMetadataMap::add(roomId, event.id(), *metadata);
++    if (const auto* metadata = std::get_if<EncryptedFileMetadata>(&fileContent->thumbnail.source))
++        FileMetadataMap::addThumbnail(roomId, event.id(), *metadata);
++}
++
+@@ -1653,2 +1666,0 @@ Room::Private::moveEventsToTimeline(RoomEventsRange events,
+-    const auto usesEncryption = q->usesEncryption();
+-
+@@ -1678,9 +1689 @@ Room::Private::moveEventsToTimeline(RoomEventsRange events,
+-        if (usesEncryption)
+-            if (const auto* const rme = ti.viewAs<RoomMessageEvent>())
+-                if (const auto fileContent = rme->get<EventContent::FileContentBase>()) {
+-                    const auto fileInfo = fileContent->commonInfo();
+-                    if (const auto* metadata = std::get_if<EncryptedFileMetadata>(&fileInfo.source))
+-                        FileMetadataMap::add(id, eId, *metadata);
+-                    if (const auto* metadata = std::get_if<EncryptedFileMetadata>(&fileContent->thumbnail.source))
+-                        FileMetadataMap::addThumbnail(id, eId, *metadata);
+-                }
++        registerEncryptedMedia(id, *ti);
+@@ -3393,0 +3398 @@ void Room::newMegolmSession(const QString& session)
++                registerEncryptedMedia(id(), *ti);

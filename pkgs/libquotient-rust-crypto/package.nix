@@ -30,6 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
   patches = [
     ./bypass-encrypted-media-http-cache.patch
     ./match-encrypted-media-metadata-by-url.patch
+    ./register-media-after-late-decryption.patch
   ];
 
   outputs = [
