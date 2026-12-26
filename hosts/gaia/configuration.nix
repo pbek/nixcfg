@@ -128,10 +128,6 @@
         # Increase the console font size for kmscon
         services.kmscon.config."font-size" = 26;
 
-        services.uncrash = {
-          enable = true;
-        };
-
         age.identityPaths = [ "/etc/agenix/host-pq.agekey" ];
 
         hokage = {

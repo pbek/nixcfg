@@ -28,8 +28,6 @@
     nixbit.inputs.nixpkgs.follows = "nixpkgs";
     nixhostforge.url = "github:pbek/nixhostforge/release";
     nixhostforge.inputs.nixpkgs.follows = "nixpkgs";
-    uncrash.url = "github:pbek/uncrash/release";
-    uncrash.inputs.nixpkgs.follows = "nixpkgs";
     nix-jetbrains-plugins.url = "github:nix-community/nix-jetbrains-plugins";
     tokstat.url = "github:pbek/tokstat/release";
     tokstat.inputs.nixpkgs.follows = "nixpkgs";
@@ -146,7 +144,6 @@
         qc = pkgs.callPackage ./pkgs/qc/default.nix { };
         qownnotes-stable = pkgs.stable.qownnotes;
         nixbit = pkgs.callPackage "${inputs.nixbit}/package.nix" { inherit (pkgs) kwi; };
-        uncrash = inputs.uncrash.packages.${system}.default;
         tokstat = inputs.tokstat.packages.${system}.default;
         zfsguard = inputs.zfsguard.packages.${system}.default;
         inherit (pkgs) kanboard-cli;

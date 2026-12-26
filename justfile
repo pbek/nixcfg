@@ -280,7 +280,6 @@ push:
     -attic push qownnotes `which qownnotes-tui` --no-closure
     -attic push qownnotes `which qc` --no-closure
     -attic push qownnotes `which nixbit` --no-closure
-    -attic push qownnotes `which uncrash` --no-closure
     -attic push qownnotes `which tokstat` --no-closure
     -attic push qownnotes `which orangutan` --no-closure
     -attic push qownnotes `which zfsguard` --no-closure
@@ -582,11 +581,6 @@ nixhostforge-update-flake:
 [group('kanboard-cli')]
 kanboard-cli-update-flake:
     nix flake update kanboard-cli
-
-# Update the Uncrash flake
-[group('uncrash')]
-uncrash-update-flake:
-    nix flake update uncrash
 
 # Update the Tokstat flake
 [group('tokstat')]

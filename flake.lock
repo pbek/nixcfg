@@ -163,24 +163,6 @@
         "type": "github"
       }
     },
-    "flake-utils_5": {
-      "inputs": {
-        "systems": "systems_6"
-      },
-      "locked": {
-        "lastModified": 1731533236,
-        "narHash": "sha256-l0KFg5HjrsfsO/JpG+r7fRrqm12kzFHyUHqHCVpMMbI=",
-        "owner": "numtide",
-        "repo": "flake-utils",
-        "rev": "11707dc2f618dd54ca8739b309ec4fc024de578b",
-        "type": "github"
-      },
-      "original": {
-        "owner": "numtide",
-        "repo": "flake-utils",
-        "type": "github"
-      }
-    },
     "hex": {
       "inputs": {
         "home-manager": [
@@ -483,7 +465,6 @@
         "plasma-manager": "plasma-manager",
         "qownnotes-tui": "qownnotes-tui",
         "tokstat": "tokstat",
-        "uncrash": "uncrash",
         "zfsguard": "zfsguard"
       }
     },
@@ -583,21 +564,6 @@
         "type": "github"
       }
     },
-    "systems_6": {
-      "locked": {
-        "lastModified": 1681028828,
-        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
-        "owner": "nix-systems",
-        "repo": "default",
-        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-systems",
-        "repo": "default",
-        "type": "github"
-      }
-    },
     "tokstat": {
       "inputs": {
         "flake-utils": "flake-utils_3",
@@ -620,31 +586,9 @@
         "type": "github"
       }
     },
-    "uncrash": {
-      "inputs": {
-        "flake-utils": "flake-utils_4",
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1770405181,
-        "narHash": "sha256-EjMhKKXRQYMeYfJlIZnIeaCUKeZxbrdBjGal/sLeeO8=",
-        "owner": "pbek",
-        "repo": "uncrash",
-        "rev": "e2d3ca3e1883eaa02e957e72aefdab62f39bd4d0",
-        "type": "github"
-      },
-      "original": {
-        "owner": "pbek",
-        "ref": "release",
-        "repo": "uncrash",
-        "type": "github"
-      }
-    },
     "zfsguard": {
       "inputs": {
-        "flake-utils": "flake-utils_5",
+        "flake-utils": "flake-utils_4",
         "nixpkgs": [
           "nixpkgs"
         ]

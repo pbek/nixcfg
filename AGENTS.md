@@ -29,8 +29,8 @@ To add a host, create these two main files; no central registry edit is needed.
   these participate in the same top-level `lib.evalModules` evaluation.
 - The `common` profile includes Home Manager, Catppuccin, agenix, Hokage, and
   overlays. `serverHome` and `serverRemote` build on it and select the server
-  defaults explicitly. `desktop` selects the `plasma` add-on and adds Nixbit,
-  Uncrash, and ZFSGuard; `rogAlly` builds on `desktop` and defaults the role to
+  defaults explicitly. `desktop` selects the `plasma` add-on and adds Nixbit
+  and ZFSGuard; `rogAlly` builds on `desktop` and defaults the role to
   `ally`. Standalone Hokage still chooses server defaults from `hokage.role`
   and enables Plasma according to `hokage.useGraphicalSystem`.
 - Each host imports its base profile, hardware and host configuration files,
