@@ -1,0 +1,7 @@
+diff --git a/Quotient/networkaccessmanager.cpp b/Quotient/networkaccessmanager.cpp
+--- a/Quotient/networkaccessmanager.cpp
++++ b/Quotient/networkaccessmanager.cpp
+@@ -197,0 +198,3 @@ QNetworkReply* NetworkAccessManager::createRequest(
++        // A dropped HTTP/2 connection can fail multiple attachment previews at once.
++        // Use HTTP/1.1 for these downloads; MXC replies have no job-level retry.
++        rewrittenRequest.setAttribute(QNetworkRequest::Http2AllowedAttribute, false);
