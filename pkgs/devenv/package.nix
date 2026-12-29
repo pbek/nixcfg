@@ -62,6 +62,8 @@ buildRustPackage {
 
   cargoHash = "sha256-KYf6guLQmHPPIUuw8fxqryUo76ifsAx14QJFHTivUUU=";
 
+  patches = [ ./daemon-pid-test-timeout.patch ];
+
   postPatch = ''
     substituteInPlace Cargo.toml \
       --replace-fail '"pkg-config",' '"pkg-config", "link-dynamic",'

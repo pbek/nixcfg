@@ -1,0 +1,43 @@
+Keep the delayed PID test bounded without relying on a three-second
+deadline under build load. Reap the child before checking the result so
+a timeout does not leak a subprocess.
+
+diff --git a/devenv/src/devenv/mod.rs b/devenv/src/devenv/mod.rs
+--- a/devenv/src/devenv/mod.rs
++++ b/devenv/src/devenv/mod.rs
+@@ -5229,7 +5229,7 @@
+         let pid_file = temp.path().join("native-manager.pid");
+         let log_file = temp.path().join("daemon.log");
+         let mut child = std::process::Command::new("sleep")
+-            .arg("10")
++            .arg("60")
+             .spawn()
+             .unwrap();
+         let child_pid = child.id();
+@@ -5241,21 +5241,20 @@
+                 .unwrap();
+         });
+
+-        tokio::time::timeout(
+-            std::time::Duration::from_secs(3),
++        let result = tokio::time::timeout(
++            std::time::Duration::from_secs(30),
+             wait_for_daemon_pid(
+                 &mut child,
+                 &pid_file,
+                 &log_file,
+                 std::time::Duration::from_millis(10),
+             ),
+         )
+-        .await
+-        .unwrap()
+-        .unwrap();
+-        publish_pid.await.unwrap();
++        .await;
+         child.kill().unwrap();
+         child.wait().unwrap();
++        result.unwrap().unwrap();
++        publish_pid.await.unwrap();
+     }
+
+     #[tokio::test]
