@@ -1,0 +1,45 @@
+diff --git a/Quotient/events/filesourceinfo.cpp b/Quotient/events/filesourceinfo.cpp
+--- a/Quotient/events/filesourceinfo.cpp
++++ b/Quotient/events/filesourceinfo.cpp
+@@ -146,0 +147,14 @@ void FileMetadataMap::remove(const QString& roomId, const QString& eventId)
++void FileMetadataMap::set(const QString& roomId, const QString& eventId,
++                          const FileSourceInfo& file, const FileSourceInfo& thumbnail)
++{
++    const auto* fileMetadata = std::get_if<EncryptedFileMetadata>(&file);
++    const auto* thumbnailMetadata = std::get_if<EncryptedFileMetadata>(&thumbnail);
++    const QWriteLocker l(&lock);
++    const std::pair key{ roomId, eventId };
++    if (fileMetadata || thumbnailMetadata)
++        infos.insert(key, EventMedia{ fileMetadata ? *fileMetadata : EncryptedFileMetadata{},
++                                      thumbnailMetadata ? *thumbnailMetadata : EncryptedFileMetadata{} });
++    else
++        infos.remove(key);
++}
++
+diff --git a/Quotient/events/filesourceinfo.h b/Quotient/events/filesourceinfo.h
+--- a/Quotient/events/filesourceinfo.h
++++ b/Quotient/events/filesourceinfo.h
+@@ -101,0 +102,2 @@ namespace FileMetadataMap {
++    QUOTIENT_API void set(const QString& roomId, const QString& eventId,
++                          const FileSourceInfo& file, const FileSourceInfo& thumbnail);
+diff --git a/Quotient/room.cpp b/Quotient/room.cpp
+--- a/Quotient/room.cpp
++++ b/Quotient/room.cpp
+@@ -1647 +1647 @@ inline auto makeErrorStr(const Event& e, QByteArray msg)
+-static void registerEncryptedMedia(const QString& roomId, const RoomEvent& event)
++static bool registerEncryptedMedia(const QString& roomId, const RoomEvent& event)
+@@ -1652 +1652 @@ static void registerEncryptedMedia(const QString& roomId, const RoomEvent& event
+-        return;
++        return false;
+@@ -1654,5 +1654,3 @@ static void registerEncryptedMedia(const QString& roomId, const RoomEvent& event
+-    const auto fileInfo = fileContent->commonInfo();
+-    if (const auto* metadata = std::get_if<EncryptedFileMetadata>(&fileInfo.source))
+-        FileMetadataMap::add(roomId, event.id(), *metadata);
+-    if (const auto* metadata = std::get_if<EncryptedFileMetadata>(&fileContent->thumbnail.source))
+-        FileMetadataMap::addThumbnail(roomId, event.id(), *metadata);
++    FileMetadataMap::set(roomId, event.id(), fileContent->commonInfo().source,
++                         fileContent->thumbnail.source);
++    return true;
+@@ -2600,0 +2599,2 @@ bool Room::Private::processReplacement(const RoomEvent &newEvent)
++    if (!registerEncryptedMedia(id, *ti))
++        FileMetadataMap::remove(id, ti->id());
