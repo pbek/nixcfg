@@ -5,11 +5,7 @@ on:
     branches:
       - main
     paths:
-      - "pkgs/qc/**"
-      - "pkgs/qownnotes/**"
-      - "pkgs/nixbit/**"
-      - "pkgs/openchamber/**"
-      - "pkgs/libquotient-rust-crypto/**"
+      - "pkgs/**"
       - "overlays/**"
       - "modules/features/programs/zerobyte.nix"
       - "modules/features/desktop.nix"
