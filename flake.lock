@@ -277,11 +277,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798283422,
-        "narHash": "sha256-bc4ULVsKC7IK1qd2ewdEUbGbPURCO/ybeAz+MdTc8to=",
+        "lastModified": 1798563162,
+        "narHash": "sha256-Q8P2piwZrSIO0c8whjRmZHcGyjDzvqvoQ/hXLGnlu6I=",
         "owner": "pbek",
         "repo": "nixhostforge",
-        "rev": "5864d89658e59c1b78b9f00fb8107f0a007bdff5",
+        "rev": "97a1e34e676dd0dc518db8dfe4986745d17a9655",
         "type": "github"
       },
       "original": {
