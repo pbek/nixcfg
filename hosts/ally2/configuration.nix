@@ -13,13 +13,18 @@
       rogAllyHardware
       disko
     ];
-    configuration = {
+    configuration = { pkgs, ... }: {
       imports = [
         ./disk-config.zfs.nix
       ];
 
       boot.initrd.secrets = {
         "/crypto_keyfile.bin" = null;
+      };
+
+      boot.loader.grub = {
+        font = "${pkgs.dejavu_fonts}/share/fonts/truetype/DejaVuSansMono.ttf";
+        fontSize = 28;
       };
 
       # Use larger console text for Bootvine during startup and shutdown.
