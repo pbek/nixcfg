@@ -137,7 +137,27 @@
           };
         };
 
+        nix.settings = {
+          max-jobs = 1;
+          cores = 2;
+        };
+
+        # Forge evaluates the flake, but the Nix daemon runs the builders.
+        # Give them a shared budget so a large build cannot crowd out Docker.
+        systemd.slices."system-nixbuild".sliceConfig = {
+          MemoryHigh = "4G";
+          MemoryMax = "5G";
+          MemorySwapMax = "512M";
+        };
+
         systemd.services = {
+          nix-daemon.serviceConfig.Slice = "system-nixbuild.slice";
+          nixhostforge.serviceConfig = {
+            Slice = "system-nixbuild.slice";
+            # A killed build subprocess should not restart the scheduler.
+            OOMPolicy = "continue";
+          };
+
           #    nixcfg-autobuild = {
           #      description = "Timer for automated NixOS configuration build";
           #      path = [
@@ -194,7 +214,10 @@
         hokage = {
           programs.libvirt.enable = true;
           programs.copilot-api.enable = true;
-          services.nixhostforge.enable = true;
+          services.nixhostforge = {
+            enable = true;
+            concurrency = 1;
+          };
           zfs.hostId = "daafda01";
           cache.sources = [ "home" ];
         };
