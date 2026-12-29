@@ -1,13 +1,17 @@
-# devenv's bundled Nix 2.35 still needs libgit2 1.x.
-# https://github.com/NixOS/nixpkgs/issues/606560#issuecomment-8065728095
+# Remove once the nixpkgs pin includes https://github.com/NixOS/nixpkgs/pull/608736.
 final: prev: {
-  devenv = prev.devenv.override {
-    nixVersions = prev.nixVersions // {
-      nixComponents_git = prev.nixVersions.nixComponents_git.overrideScope (
-        _: _: {
-          inherit (final) libgit2;
-        }
-      );
-    };
-  };
+  devenv =
+    if prev.lib.versionAtLeast prev.libghostty-vt.version "1.0.0" then
+      final.callPackage ../pkgs/devenv/package.nix { }
+    else
+      # Stable still has Ghostty 0.1. Keep the Nix 2.35 workaround there.
+      prev.devenv.override {
+        nixVersions = prev.nixVersions // {
+          nixComponents_git = prev.nixVersions.nixComponents_git.overrideScope (
+            _: _: {
+              inherit (final) libgit2;
+            }
+          );
+        };
+      };
 }
