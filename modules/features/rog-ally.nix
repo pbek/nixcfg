@@ -9,6 +9,37 @@
     let
       inherit (config) hokage;
       inherit (hokage) userLogin;
+
+      edenLauncher = pkgs.writeShellScript "eden-ally" ''
+        configDir="''${XDG_CONFIG_HOME:-$HOME/.config}/eden"
+        configFile="$configDir/qt-config.ini"
+
+        # Seed the controller shortcut only before Eden creates a profile.
+        if [[ ! -e "$configFile" && ! -L "$configFile" ]] &&
+          ${pkgs.coreutils}/bin/mkdir -p -- "$configDir" &&
+          defaults=$(${pkgs.coreutils}/bin/mktemp -- "$configDir/.qt-config.XXXXXX"); then
+          if ${pkgs.coreutils}/bin/cat > "$defaults" <<'EOF'
+        [UI]
+        Shortcuts\Main%20Window\Exit%20Eden\Controller_KeySeq=L+R+Minus
+        Shortcuts\Main%20Window\Exit%20Eden\Controller_KeySeq\default=false
+        EOF
+          then
+            ${pkgs.coreutils}/bin/ln -T -- "$defaults" "$configFile" 2>/dev/null || true
+          fi
+          ${pkgs.coreutils}/bin/rm -f -- "$defaults"
+        fi
+
+        exec ${lib.getExe pkgs.eden} "$@"
+      '';
+
+      edenAlly = pkgs.symlinkJoin {
+        name = "eden-ally-${pkgs.eden.version}";
+        paths = [ pkgs.eden ];
+        inherit (pkgs.eden) meta;
+        postBuild = ''
+          ln -sfn ${edenLauncher} "$out/bin/eden"
+        '';
+      };
     in
     {
       config = lib.mkIf (hokage.role == "ally") {
@@ -73,6 +104,7 @@
           google-chrome # Touch scrolling in Chrome
           #    heroic-unwrapped # Epic Games Store
           lutris-unwrapped # Game manager
+          edenAlly # Nintendo Switch emulator
           ferdium
           qc
           #    (pkgs.callPackage ../../pkgs/qc/default.nix { })
