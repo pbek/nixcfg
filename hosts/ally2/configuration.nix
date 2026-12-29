@@ -22,6 +22,9 @@
         "/crypto_keyfile.bin" = null;
       };
 
+      # Use larger console text for Bootvine during startup and shutdown.
+      boot.kernelParams = [ "fbcon=font:TER16x32" ];
+
       services.bootvine.enable = true;
 
       hokage = {
