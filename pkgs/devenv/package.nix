@@ -1,4 +1,4 @@
-# Backport of https://github.com/NixOS/nixpkgs/pull/608736 (16a6fe205e930fba406d8e16fcb5983d38e28055).
+# Backport of https://github.com/NixOS/nixpkgs/pull/608736 (c91513f3507b0adb7c13994df2d052cb5419d2af).
 {
   lib,
   stdenv,
@@ -114,6 +114,9 @@ buildRustPackage {
   ];
 
   preCheck = ''
+    # Release-mode tests run in deps/ and cannot find the sibling SecretSpec CLI.
+    export SECRETSPEC_BIN="$PWD/$releaseDir/secretspec"
+
     # Initialize git repo for tests that use git-root-relative imports
     pushd $NIX_BUILD_TOP/source
     git init -b main
