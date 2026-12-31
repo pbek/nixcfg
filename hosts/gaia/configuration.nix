@@ -25,6 +25,13 @@
         # bitscope, https://github.com/NixOS/nixpkgs/issues/410814)
         nixpkgs.config.problems.handlers."gtk+".broken = "warn";
 
+        # Limit I/O contention with system services during local rebuilds.
+        nix.settings = {
+          max-jobs = 2;
+          cores = 6;
+          max-substitution-jobs = 4;
+        };
+
         # Bootloader.
         boot.loader.systemd-boot.enable = true;
         boot.loader.efi.canTouchEfiVariables = true;
