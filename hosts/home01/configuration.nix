@@ -4,7 +4,10 @@
   nixos.hosts.home01 = {
     hardware = ./hardware-configuration.nix;
     profile = config.nixos.profiles.serverHome;
-    extraModules = [ config.nixos.addons.disko ];
+    extraModules = [
+      config.nixos.addons.disko
+      config.nixos.addons.determinateNix
+    ];
     configuration =
       {
         pkgs,
