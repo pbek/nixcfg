@@ -18,6 +18,7 @@
     };
     disko.url = "github:nix-community/disko";
     disko.inputs.nixpkgs.follows = "nixpkgs";
+    determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/3";
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
     plasma-manager = {
       url = "github:nix-community/plasma-manager";

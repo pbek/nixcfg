@@ -9,7 +9,10 @@
   nixos.hosts.venus = {
     hardware = ./hardware-configuration.nix;
     profile = config.nixos.profiles.desktop;
-    extraModules = [ config.nixos.addons.disko ];
+    extraModules = [
+      config.nixos.addons.disko
+      config.nixos.addons.determinateNix
+    ];
     configuration = { pkgs, ... }: {
       imports = [
         ./disk-config.zfs.nix
