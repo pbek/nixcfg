@@ -86,7 +86,17 @@
         tokstat = inputs.tokstat.packages.${system}.default;
         # nixpkgs.hex is an unrelated hexdump tool; keep its attribute intact.
         hex-dictation = final.callPackage "${inputs.hex}/nix/package.nix" { };
-        kanboard-cli = inputs.kanboard-cli.packages.${system}.default;
+        # Replace the upstream dependency lists until it stops using stdenv.isLinux.
+        kanboard-cli = inputs.kanboard-cli.packages.${system}.default.overrideAttrs (
+          _: with nixpkgs.legacyPackages.${system}; {
+            buildInputs = [ libsecret ];
+            nativeBuildInputs = [
+              go
+              installShellFiles
+              pkg-config
+            ];
+          }
+        );
       };
       allOverlays = validOverlays ++ [ overlays-nixpkgs ];
       pkgs = import nixpkgs {
