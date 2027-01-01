@@ -220,6 +220,7 @@
           services.nixhostforge = {
             enable = true;
             concurrency = 1;
+            retentionDays = 14;
           };
           zfs.hostId = "daafda01";
           cache.sources = [ "home" ];
