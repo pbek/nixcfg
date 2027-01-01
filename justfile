@@ -138,7 +138,12 @@ switch args='':
     echo "❄️ Running switch for {{ hostname }}..."
     sudo true
     start_time=$(date +%s)
-    nh os switch -H {{ hostname }} . -- {{ args }}
+    nh_options=()
+    # rom does not recognize all Determinate Nix build events.
+    if [[ $(nix --version) == *"Determinate Nix"* ]]; then
+      nh_options+=(--no-rom)
+    fi
+    nh os switch "${nh_options[@]}" -H {{ hostname }} . -- {{ args }}
     exit_code=$?
     end_time=$(date +%s)
     runtime=$((end_time - start_time))
