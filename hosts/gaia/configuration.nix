@@ -9,6 +9,7 @@
   nixos.hosts.gaia = {
     hardware = ./hardware-configuration.nix;
     profile = config.nixos.profiles.desktop;
+    extraModules = [ config.nixos.addons.determinateNix ];
     configuration =
       {
         config,
