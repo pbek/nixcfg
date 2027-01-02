@@ -31,6 +31,7 @@
         lowBandwidth = true;
         useGhosttyGtkFix = false;
         cache.sources = [ "home" ];
+        programs.jetbrains.enable = false;
       };
     };
   };
